@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clase 7: NumPy y pandas | Programación para la Ciencia de Datos</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/atom-one-dark.min.css">
+    <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body data-week="7">
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    <aside class="sidebar">
+        <div class="logo">
+            <a href="../index.html">
+                <p class="brand"><span class="brand-logo" data-logo="56"></span><span class="brand-name">PPCD</span></p>
+                <p class="logo-subtitle">Programación para la Ciencia de Datos · <span data-semestre></span></p>
+            </a>
+        </div>
+        <a href="../index.html" class="back-link"><span data-icon="home"></span>Portal del Curso</a>
+        <button type="button" class="present-btn" id="toggle-slides-btn" aria-pressed="false">
+            <span data-icon="presentation"></span>Modo Presentación <kbd>P</kbd>
+        </button>
+
+        <nav>
+            <div class="nav-group-title">Contenido de la Clase</div>
+            <ul>
+                <li><a href="#portada" class="active">Portada</a></li>
+                <li><a href="#numpy">1. NumPy</a></li>
+                <li><a href="#vectorizar">2. Operaciones</a></li>
+                <li><a href="#dataframe">3. DataFrame</a></li>
+                <li><a href="#seleccion">4. Seleccionar y filtrar</a></li>
+                <li><a href="#transformar">5. Crear y ordenar</a></li>
+                <li><a href="#agrupar">6. Agrupar</a></li>
+                <li><a href="#nulos">7. Datos nulos</a></li>
+                <li><a href="#leer">8. Leer un archivo</a></li>
+                <li><a href="#actividad">9. Actividad</a></li>
+            </ul>
+            <div data-course-nav></div>
+        </nav>
+
+        <div class="sidebar-footer">Python 3.15 · PyCharm 2026.3</div>
+    </aside>
+
+    <main class="content" id="contenido">
+
+        <header id="portada" class="hero slide">
+            <div class="hero-badge">Clase 07 · Librerías I</div>
+            <h1>Trabajar con datos: <span class="gradient-text">NumPy y pandas</span></h1>
+            <p>Haremos cálculos con muchos valores a la vez y analizaremos tablas de datos.</p>
+            <div class="hero-meta"><span class="meta-pill"><span data-icon="target"></span>Explorar datos</span><span class="meta-pill"><span data-icon="code"></span>NumPy 2.5 · pandas 3.1</span><span class="meta-pill"><span data-icon="wrench"></span>Datos de una aerolínea</span></div>
+            <button type="button" class="hero-present" data-start-slides><span data-icon="presentation"></span>Iniciar presentación</button>
+        </header>
+
+        <section id="numpy" class="section slide">
+            <h2>1. NumPy: crear arreglos</h2>
+<p>Su objeto principal es el <code>ndarray</code>. Sus elementos comparten el mismo tipo de dato.</p><div class="grid-2"><div class="code-block"><div class="code-header"><span>arreglos.py</span><a class="code-download" href="../ejemplos/clase-07/arreglos.py" download aria-label="Descargar arreglos.py con comentarios">Descargar .py</a></div>
+<pre><code class="language-python">import numpy as np
+
+matriz = np.array([[10, 20, 30], [40, 50, 60]])
+print(matriz.shape, matriz.ndim, matriz.size)
+print(np.arange(0, 20, 5))
+print(np.linspace(0, 1, 5))
+print(np.arange(1, 7).reshape(2, 3))</code></pre></div><div class="code-block"><div class="code-header"><span>salida · Python 3.15.2</span></div>
+<pre><code class="language-plaintext">(2, 3) 2 6
+[ 0  5 10 15]
+[0.   0.25 0.5  0.75 1.  ]
+[[1 2 3]
+ [4 5 6]]</code></pre></div></div>
+        </section>
+
+        <section id="vectorizar" class="section slide">
+            <h2>2. Operar con todos los datos a la vez</h2>
+<div class="grid-2"><div class="code-block"><div class="code-header"><span>vectorizar.py</span><a class="code-download" href="../ejemplos/clase-07/vectorizar.py" download aria-label="Descargar vectorizar.py con comentarios">Descargar .py</a></div>
+<pre><code class="language-python">import numpy as np
+
+ventas = np.array([100, 200, 150, 300])
+print(ventas + 10)
+print((ventas * 1.19).round(2))
+print(ventas[ventas &gt; 150])   # filtro
+
+notas = np.array([3.5, 4.6, 2.0, 2.5, 5.0, 4.7])
+print("Media:     ", notas.mean().round(2))
+print("Mediana:   ", np.median(notas).round(2))
+print("Desviación:", notas.std().round(2))</code></pre></div><div class="code-block"><div class="code-header"><span>salida · Python 3.15.2</span></div>
+<pre><code class="language-plaintext">[110 210 160 310]
+[119.  238.  178.5 357. ]
+[200 300]
+Media:      3.72
+Mediana:    4.05
+Desviación: 1.15</code></pre></div></div><div class="info-box">Las operaciones <strong>vectorizadas</strong> evitan escribir un ciclo y suelen ser más rápidas con muchos datos. <code>std()</code> de NumPy calcula la desviación <strong>poblacional</strong>; en pandas, la <strong>muestral</strong>.</div>
+        </section>
+
+        <section id="dataframe" class="section slide">
+            <h2>3. pandas: crear una tabla</h2>
+<p>Una <strong>Series</strong> es una columna con índice. Un <strong>DataFrame</strong> es una tabla con filas y columnas.</p><div class="grid-2"><div class="code-block"><div class="code-header"><span>estudiantes.py</span><a class="code-download" href="../ejemplos/clase-07/estudiantes.py" download aria-label="Descargar estudiantes.py con comentarios">Descargar .py</a></div>
+<pre><code class="language-python">import pandas as pd
+
+estudiantes = pd.DataFrame({
+    "nombre": ["Ana", "Luis", "Sara", "Pedro", "Laura"],
+    "programa": ["Sistemas", "Datos", "Datos", "Sistemas", "Datos"],
+    "nota": [4.2, 3.5, 4.7, 2.9, 4.0],
+    "asistencia": [0.95, 0.80, 0.98, 0.70, 0.88],
+})
+
+print(estudiantes)
+print(estudiantes.shape)</code></pre></div><div class="code-block"><div class="code-header"><span>salida · Python 3.15.2</span></div>
+<pre><code class="language-plaintext">  nombre  programa  nota  asistencia
+0    Ana  Sistemas   4.2        0.95
+1   Luis     Datos   3.5        0.80
+2   Sara     Datos   4.7        0.98
+3  Pedro  Sistemas   2.9        0.70
+4  Laura     Datos   4.0        0.88
+(5, 4)</code></pre></div></div><p>Usaremos esta tabla en los siguientes ejemplos.</p>
+        </section>
+
+        <section id="seleccion" class="section slide">
+            <h2>4. Seleccionar y filtrar</h2>
+<div class="grid-2"><div class="code-block"><div class="code-header"><span>filtros.py</span><a class="code-download" href="../ejemplos/clase-07/filtros.py" download aria-label="Descargar filtros.py con comentarios">Descargar .py</a></div>
+<pre><code class="language-python"># loc: etiquetas, incluye el final
+print(estudiantes.loc[0:1, ["nombre", "nota"]])
+
+# iloc: posiciones, no incluye el final
+print(estudiantes.iloc[0:1, 0:2])
+
+filtro = ((estudiantes["nota"] &gt;= 4)
+          &amp; (estudiantes["asistencia"] &gt;= 0.9))
+print(estudiantes[filtro])</code></pre></div><div class="code-block"><div class="code-header"><span>salida · Python 3.15.2</span></div>
+<pre><code class="language-plaintext">  nombre  nota
+0    Ana   4.2
+1   Luis   3.5
+  nombre  programa
+0    Ana  Sistemas
+  nombre  programa  nota  asistencia
+0    Ana  Sistemas   4.2        0.95
+2   Sara     Datos   4.7        0.98</code></pre></div></div><div class="warn-box">Para combinar filtros usa <code>&amp;</code> (y) o <code>|</code> (o), con <strong>cada condición entre paréntesis</strong>.</div>
+        </section>
+
+        <section id="transformar" class="section slide">
+            <h2>5. Crear columnas y ordenar</h2>
+<div class="grid-2"><div class="code-block"><div class="code-header"><span>columnas.py</span><a class="code-download" href="../ejemplos/clase-07/columnas.py" download aria-label="Descargar columnas.py con comentarios">Descargar .py</a></div>
+<pre><code class="language-python">def clasificar_nota(nota):
+    if nota &gt;= 4.0:
+        return "Alto"
+    elif nota &gt;= 3.0:
+        return "Medio"
+    return "Bajo"
+
+estudiantes["aprobado"] = estudiantes["nota"] &gt;= 3
+estudiantes["nivel"] = estudiantes["nota"].apply(clasificar_nota)
+
+columnas = ["nombre", "nota", "aprobado", "nivel"]
+print(estudiantes.sort_values("nota", ascending=False)[columnas])</code></pre></div><div class="code-block"><div class="code-header"><span>salida · Python 3.15.2</span></div>
+<pre><code class="language-plaintext">  nombre  nota  aprobado  nivel
+2   Sara   4.7      True   Alto
+0    Ana   4.2      True   Alto
+4  Laura   4.0      True   Alto
+1   Luis   3.5      True  Medio
+3  Pedro   2.9     False   Bajo</code></pre></div></div>
+        </section>
+
+        <section id="agrupar" class="section slide">
+            <h2>6. Agrupar y resumir</h2>
+<div class="grid-2"><div class="code-block"><div class="code-header"><span>resumen.py</span><a class="code-download" href="../ejemplos/clase-07/resumen.py" download aria-label="Descargar resumen.py con comentarios">Descargar .py</a></div>
+<pre><code class="language-python">resumen = estudiantes.groupby("programa").agg(
+    cantidad=("nombre", "count"),
+    promedio=("nota", "mean"),
+    maxima=("nota", "max"),
+)
+print(resumen.round(2))</code></pre></div><div class="code-block"><div class="code-header"><span>salida · Python 3.15.2</span></div>
+<pre><code class="language-plaintext">          cantidad  promedio  maxima
+programa                            
+Datos            3      4.07     4.7
+Sistemas         2      3.55     4.2</code></pre></div></div><div class="analogy-box"><code>groupby</code> separa las filas por grupo, hace un cálculo en cada uno y reúne los resultados.</div>
+        </section>
+
+        <section id="nulos" class="section slide">
+            <h2>7. Datos nulos</h2>
+<div class="grid-2"><div class="code-block"><div class="code-header"><span>nulos.py</span><a class="code-download" href="../ejemplos/clase-07/nulos.py" download aria-label="Descargar nulos.py con comentarios">Descargar .py</a></div>
+<pre><code class="language-python">import numpy as np
+import pandas as pd
+
+df = pd.DataFrame({
+    "nombre": ["Ana", "Luis", "Pablo"],
+    "nota": [4.0, 3.0, np.nan],
+})
+print(df.isna().sum())
+print(df.dropna(subset=["nota"]))
+print(df.fillna({"nota": df["nota"].median()}))</code></pre></div><div class="code-block"><div class="code-header"><span>salida · Python 3.15.2</span></div>
+<pre><code class="language-plaintext">nombre    0
+nota      1
+dtype: int64
+  nombre  nota
+0    Ana   4.0
+1   Luis   3.0
+  nombre  nota
+0    Ana   4.0
+1   Luis   3.0
+2  Pablo   3.5</code></pre></div></div><div class="warn-box">Antes de eliminar o reemplazar datos, pregúntate <strong>por qué faltan</strong>. Esa decisión puede cambiar el resultado.</div>
+        </section>
+
+        <section id="leer" class="section slide">
+            <h2>8. Leer y explorar un archivo</h2>
+<p>Descarga <a href="../ejemplos/datos/airline_loyalty.csv" download>airline_loyalty.csv</a> y guárdalo en <code>datos/</code>. La ruta relativa parte de la carpeta donde se ejecuta el programa.</p><div class="grid-2"><div class="code-block"><div class="code-header"><span>aerolinea.py</span><a class="code-download" href="../ejemplos/clase-07/aerolinea.py" download aria-label="Descargar aerolinea.py con comentarios">Descargar .py</a></div>
+<pre><code class="language-python">from pathlib import Path
+import pandas as pd
+
+ruta = Path("datos") / "airline_loyalty.csv"
+data = pd.read_csv(ruta, index_col=0)
+
+print(data.shape)
+columnas = ["Age", "Flight Distance"]
+print(data[columnas].agg(["mean", "min", "max"]).round(1))
+nulos = data.isna().sum()
+print(nulos[nulos &gt; 0])
+print(data["satisfaction"].value_counts())</code></pre></div><div class="code-block"><div class="code-header"><span>salida · Python 3.15.2</span></div>
+<pre><code class="language-plaintext">(103904, 24)
+       Age  Flight Distance
+mean  39.4           1189.4
+min    7.0             31.0
+max   85.0           4983.0
+Arrival Delay in Minutes    310
+dtype: int64
+satisfaction
+neutral or dissatisfied    58879
+satisfied                  45025
+Name: count, dtype: int64</code></pre></div></div><div class="info-box">Los notebooks ejecutan el código desde su carpeta. Si el notebook está en <code>notebooks/</code>, usa <code>Path("..") / "datos"</code>. Para Excel, usa <code>pd.read_excel()</code>.</div>
+        </section>
+
+        <section id="actividad" class="section slide">
+            <h2>9. Actividad con los datos de la aerolínea</h2>
+<div class="objectives"><div class="objective"><span class="num">1</span><span>Calcula la edad promedio por clase de vuelo</span></div><div class="objective"><span class="num">2</span><span>Encuentra qué clase tiene mayor porcentaje de pasajeros satisfechos</span></div><div class="objective"><span class="num">3</span><span>Compara los retrasos al salir y al llegar</span></div><div class="objective"><span class="num">4</span><span>Decide qué hacer con los datos nulos y justifica tu decisión</span></div></div>
+        </section>
+
+        <nav class="class-footer-nav" data-course-footer aria-label="Navegación entre clases"></nav>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+    <script src="../assets/course.js"></script>
+    <script src="../assets/presentation.js"></script>
+</body>
+</html>

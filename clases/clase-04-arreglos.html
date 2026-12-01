@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clase 4: Arreglos | Programación para la Ciencia de Datos</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/atom-one-dark.min.css">
+    <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body data-week="4">
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    <aside class="sidebar">
+        <div class="logo">
+            <a href="../index.html">
+                <p class="brand"><span class="brand-logo" data-logo="56"></span><span class="brand-name">PPCD</span></p>
+                <p class="logo-subtitle">Programación para la Ciencia de Datos · <span data-semestre></span></p>
+            </a>
+        </div>
+        <a href="../index.html" class="back-link"><span data-icon="home"></span>Portal del Curso</a>
+        <button type="button" class="present-btn" id="toggle-slides-btn" aria-pressed="false">
+            <span data-icon="presentation"></span>Modo Presentación <kbd>P</kbd>
+        </button>
+
+        <nav>
+            <div class="nav-group-title">Contenido de la Clase</div>
+            <ul>
+                <li><a href="#portada" class="active">Portada</a></li>
+                <li><a href="#que-es">1. ¿Qué es un arreglo?</a></li>
+                <li><a href="#listas">2. Listas</a></li>
+                <li><a href="#metodos-listas">3. Métodos de listas</a></li>
+                <li><a href="#tuplas">4. Tuplas</a></li>
+                <li><a href="#conjuntos">5. Conjuntos</a></li>
+                <li><a href="#diccionarios">6. Diccionarios</a></li>
+                <li><a href="#actividad">7. Actividad</a></li>
+            </ul>
+            <div data-course-nav></div>
+        </nav>
+
+        <div class="sidebar-footer">Python 3.15 · PyCharm 2026.3</div>
+    </aside>
+
+    <main class="content" id="contenido">
+
+        <header id="portada" class="hero slide">
+            <div class="hero-badge">Clase 04 · Arreglos</div>
+            <h1>Organizar varios <span class="gradient-text">datos</span></h1>
+            <p>Aprenderemos a usar listas, tuplas, conjuntos y diccionarios, y a elegir la estructura adecuada.</p>
+            <div class="hero-meta"><span class="meta-pill"><span data-icon="target"></span>Elegir una estructura</span><span class="meta-pill"><span data-icon="code"></span>Métodos principales</span><span class="meta-pill"><span data-icon="wrench"></span>Ejercicios con diccionarios</span></div>
+            <button type="button" class="hero-present" data-start-slides><span data-icon="presentation"></span>Iniciar presentación</button>
+        </header>
+
+        <section id="que-es" class="section slide">
+            <h2>1. ¿Qué es un arreglo?</h2>
+<p>En su definición clásica, un arreglo guarda elementos <strong>del mismo tipo</strong> en posiciones contiguas de memoria y usa un índice para acceder a ellos.</p><div class="table-wrap"><table><thead><tr><th>Estructura</th><th>Ejemplo</th><th>¿Conserva el orden?</th><th>¿Se puede modificar?</th><th>¿Permite repetidos?</th></tr></thead><tbody><tr><td>Lista</td><td><code>[1, 2]</code></td><td>Sí</td><td>Sí</td><td>Sí</td></tr><tr><td>Tupla</td><td><code>(1, 2)</code></td><td>Sí</td><td>No</td><td>Sí</td></tr><tr><td>Conjunto</td><td><code>{1, 2}</code></td><td>No</td><td>Sí</td><td>No</td></tr><tr><td>Diccionario</td><td><code>{"a": 1}</code></td><td>Sí, el de inserción</td><td>Sí</td><td>Las llaves no; los valores sí</td></tr></tbody></table></div><div class="info-box">Estas estructuras de Python son más flexibles: pueden mezclar tipos. El <code>ndarray</code> de NumPy, que veremos en la Clase 7, se parece más a un arreglo clásico.</div>
+        </section>
+
+        <section id="listas" class="section slide">
+            <h2>2. Listas: acceder a los datos</h2>
+<div class="grid-2"><div class="code-block"><div class="code-header"><span>listas.py</span><a class="code-download" href="../ejemplos/clase-04/listas.py" download aria-label="Descargar listas.py con comentarios">Descargar .py</a></div>
+<pre><code class="language-python">temperatura = [23.5, 24.1, 22.8, 12.0, 20.0]
+print(temperatura[2])     # tercera posición
+print(temperatura[-1])    # última
+print(temperatura[1:4])   # posiciones 1, 2 y 3
+print(temperatura[::2])   # una de cada dos
+print(temperatura[::-1])  # en orden inverso</code></pre></div><div class="code-block"><div class="code-header"><span>salida · Python 3.15.2</span></div>
+<pre><code class="language-plaintext">22.8
+20.0
+[24.1, 22.8, 12.0]
+[23.5, 22.8, 20.0]
+[20.0, 12.0, 22.8, 24.1, 23.5]</code></pre></div></div><div class="tip-box">Los índices empiezan en <strong>0</strong>. En <code>[inicio:fin]</code>, la posición <code>fin</code> no se incluye. <code>range</code> y <code>str</code> también son secuencias y admiten índices.</div>
+        </section>
+
+        <section id="metodos-listas" class="section slide">
+            <h2>3. Listas: modificar los datos</h2>
+<div class="grid-2"><div class="code-block"><div class="code-header"><span>metodos.py</span><a class="code-download" href="../ejemplos/clase-04/metodos.py" download aria-label="Descargar metodos.py con comentarios">Descargar .py</a></div>
+<pre><code class="language-python">datos = [2, 3, 5, 1]
+datos.append(2)       # agrega al final
+datos.insert(1, 9)    # agrega en la posición 1
+datos.extend([7, 8])  # agrega varios
+print(datos, "| cantidad de 2:", datos.count(2))
+
+datos.remove(2)       # quita el primer 2
+ultimo = datos.pop()  # quita y devuelve el último
+print(datos, "| eliminado:", ultimo)
+
+datos.sort(reverse=True)
+print(datos, "| posición del 9:", datos.index(9))</code></pre></div><div class="code-block"><div class="code-header"><span>salida · Python 3.15.2</span></div>
+<pre><code class="language-plaintext">[2, 9, 3, 5, 1, 2, 7, 8] | cantidad de 2: 2
+[9, 3, 5, 1, 2, 7] | eliminado: 8
+[9, 7, 5, 3, 2, 1] | posición del 9: 0</code></pre></div></div><div class="warn-box"><code>b = a</code> no crea otra lista: las dos variables apuntan a la misma. Para copiarla, usa <code>b = a.copy()</code>.</div>
+        </section>
+
+        <section id="tuplas" class="section slide">
+            <h2>4. Tuplas</h2>
+<div class="grid-2"><div class="code-block"><div class="code-header"><span>tuplas.py</span><a class="code-download" href="../ejemplos/clase-04/tuplas.py" download aria-label="Descargar tuplas.py con comentarios">Descargar .py</a></div>
+<pre><code class="language-python">coordenada = (6.2442, -75.5812)
+latitud, longitud = coordenada
+print(latitud, longitud)
+
+print(type((10,)))  # la coma crea la tupla
+print(type((10)))
+
+coordenada[0] = 5.0</code></pre></div><div class="code-block ajustar"><div class="code-header"><span>salida · Python 3.15.2</span></div>
+<pre><code class="language-plaintext">6.2442 -75.5812
+&lt;class 'tuple'&gt;
+&lt;class 'int'&gt;
+TypeError: 'tuple' object does not support item assignment</code></pre></div></div><p>Una tupla no se puede modificar después de crearla. Para consultarla, tiene los métodos <code>index()</code> y <code>count()</code>.</p>
+        </section>
+
+        <section id="conjuntos" class="section slide">
+            <h2>5. Conjuntos</h2>
+<p>No admiten repetidos ni usan índices. Como no garantizan el orden, aquí usamos <code>sorted()</code> para mostrarlos.</p><div class="grid-2"><div class="code-block"><div class="code-header"><span>conjuntos.py</span><a class="code-download" href="../ejemplos/clase-04/conjuntos.py" download aria-label="Descargar conjuntos.py con comentarios">Descargar .py</a></div>
+<pre><code class="language-python">a = {"edad", "ingresos", "ciudad", "ocupación"}
+b = {"edad", "ingresos", "pasivos", "activos"}
+
+print("Unión:")
+print(sorted(a | b))
+print("Intersección:", sorted(a &amp; b))
+print("Solo en a:   ", sorted(a - b))
+print("En uno solo:")
+print(sorted(a ^ b))
+
+a.add("edad")       # no se repite
+a.discard("género") # no falla si no existe
+print(len(a))</code></pre></div><div class="code-block"><div class="code-header"><span>salida · Python 3.15.2</span></div>
+<pre><code class="language-plaintext">Unión:
+['activos', 'ciudad', 'edad', 'ingresos', 'ocupación', 'pasivos']
+Intersección: ['edad', 'ingresos']
+Solo en a:    ['ciudad', 'ocupación']
+En uno solo:
+['activos', 'ciudad', 'ocupación', 'pasivos']
+4</code></pre></div></div><div class="warn-box"><code>remove()</code> produce un error si el elemento no existe; <code>discard()</code> no. Para crear un conjunto vacío usa <code>set()</code>, porque <code>{}</code> crea un diccionario.</div>
+        </section>
+
+        <section id="diccionarios" class="section slide">
+            <h2>6. Diccionarios</h2>
+<div class="grid-2"><div class="code-block"><div class="code-header"><span>diccionarios.py</span><a class="code-download" href="../ejemplos/clase-04/diccionarios.py" download aria-label="Descargar diccionarios.py con comentarios">Descargar .py</a></div>
+<pre><code class="language-python">estudiante = {"nombre": "Ana", "edad": 21, "promedio": 4.3}
+
+print(estudiante["nombre"])
+print(estudiante.get("ciudad", "sin dato"))
+
+estudiante["promedio"] = 4.5
+estudiante.update({"ciudad": "Medellín"})
+edad = estudiante.pop("edad")
+print("Eliminado:", edad)
+
+for llave, valor in estudiante.items():
+    print(llave, "→", valor)</code></pre></div><div class="code-block"><div class="code-header"><span>salida · Python 3.15.2</span></div>
+<pre><code class="language-plaintext">Ana
+sin dato
+Eliminado: 21
+nombre → Ana
+promedio → 4.5
+ciudad → Medellín</code></pre></div></div><div class="tip-box">Si la llave no existe, <code>d["llave"]</code> produce un error. Con <code>get()</code> puedes devolver otro valor.</div>
+        </section>
+
+        <section id="actividad" class="section slide">
+            <h2>7. Actividad: diccionarios</h2>
+<div class="objectives"><div class="objective"><span class="num">1</span><span>Pide nombre, edad, dirección y teléfono. Guárdalos en un diccionario y muestra una frase con los datos.</span></div><div class="objective"><span class="num">2</span><span>Guarda el precio por kilo de plátano (700), manzana (1200), pera (1800) y naranja (2300). Pide una fruta y los kilos, y muestra el total. Si la fruta no está, avisa.</span></div><div class="objective"><span class="num">3</span><span>Empieza con un diccionario vacío. Pide datos de una persona y muestra el diccionario cada vez que agregues uno.</span></div></div>
+        </section>
+
+        <nav class="class-footer-nav" data-course-footer aria-label="Navegación entre clases"></nav>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+    <script src="../assets/course.js"></script>
+    <script src="../assets/presentation.js"></script>
+</body>
+</html>

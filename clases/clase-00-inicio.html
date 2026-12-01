@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clase 0: Inicio | Programación para la Ciencia de Datos</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/atom-one-dark.min.css">
+    <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body data-week="0">
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    <aside class="sidebar">
+        <div class="logo">
+            <a href="../index.html">
+                <p class="brand"><span class="brand-logo" data-logo="56"></span><span class="brand-name">PPCD</span></p>
+                <p class="logo-subtitle">Programación para la Ciencia de Datos · <span data-semestre></span></p>
+            </a>
+        </div>
+        <a href="../index.html" class="back-link"><span data-icon="home"></span>Portal del Curso</a>
+        <button type="button" class="present-btn" id="toggle-slides-btn" aria-pressed="false">
+            <span data-icon="presentation"></span>Modo Presentación <kbd>P</kbd>
+        </button>
+
+        <nav>
+            <div class="nav-group-title">Contenido de la Clase</div>
+            <ul>
+                <li><a href="#portada" class="active">Portada</a></li>
+                <li><a href="#objetivo">1. Objetivo</a></li>
+                <li><a href="#contenidos">2. ¿Qué vamos a estudiar?</a></li>
+                <li><a href="#evaluacion">3. Evaluación</a></li>
+                <li><a href="#programacion">4. ¿Qué es programar?</a></li>
+                <li><a href="#importancia">5. ¿Por qué aprender?</a></li>
+                <li><a href="#paradigmas">6. Tipos de programación I</a></li>
+                <li><a href="#paradigmas-2">7. Tipos de programación II</a></li>
+                <li><a href="#lenguajes">8. Lenguajes</a></li>
+                <li><a href="#por-que-python">9. ¿Por qué Python?</a></li>
+                <li><a href="#python-en-accion">10. Python en acción</a></li>
+            </ul>
+            <div data-course-nav></div>
+        </nav>
+
+        <div class="sidebar-footer">Python 3.15 · PyCharm 2026.3</div>
+    </aside>
+
+    <main class="content" id="contenido">
+
+        <header id="portada" class="hero slide">
+            <div class="hero-badge">Clase 00 · Inicio</div>
+            <h1>Programar para <span class="gradient-text">entender los datos</span></h1>
+            <p>De qué trata la asignatura, cómo vamos a trabajar, cómo se evalúa y por qué usaremos Python.</p>
+            <div class="hero-meta"><span class="meta-pill"><span data-icon="target"></span>Conocer el curso</span><span class="meta-pill"><span data-icon="book"></span>Contenidos y evaluación</span><span class="meta-pill"><span data-icon="code"></span>Paradigmas y Python</span></div>
+            <button type="button" class="hero-present" data-start-slides><span data-icon="presentation"></span>Iniciar presentación</button>
+        </header>
+
+        <section id="objetivo" class="section slide">
+            <h2>1. Objetivo de la asignatura</h2>
+<div class="info-box">Desarrollar habilidades y competencias en el lenguaje de programación <strong>Python</strong> para la solución de problemas orientados al análisis matemático y la ciencia de datos.</div><h3>Metodología</h3><div class="objectives"><div class="objective"><span class="num">1</span><span>Clases magistrales</span></div><div class="objective"><span class="num">2</span><span>Trabajo dentro del aula</span></div><div class="objective"><span class="num">3</span><span>Talleres y evaluaciones</span></div><div class="objective"><span class="num">4</span><span>Actividades guiadas</span></div><div class="objective"><span class="num">5</span><span>Consultas</span></div></div>
+        </section>
+
+        <section id="contenidos" class="section slide">
+            <h2>2. ¿Qué vamos a estudiar?</h2>
+<div class="grid-3"><div><div class="card card-accent"><h3>Introducción a Python</h3><ul class="feature-list"><li>¿Por qué Python?</li><li>Sintaxis</li><li>Mecanismos</li><li>Métodos</li></ul></div></div><div><div class="card card-primary"><h3>Modelos fenomenológicos</h3><ul class="feature-list"><li>Enfoque matemático</li><li>Solución de ecuaciones diferenciales</li></ul></div></div><div><div class="card card-success"><h3>Modelos empíricos</h3><ul class="feature-list"><li>Metodología ASUM</li><li>Enfoque estadístico</li><li>Soluciones basadas en IA</li></ul></div></div></div>
+        </section>
+
+        <section id="evaluacion" class="section slide">
+            <h2>3. Evaluación</h2>
+<div class="table-wrap"><table><thead><tr><th>Actividad</th><th>Porcentaje</th></tr></thead><tbody><tr><td>Dos quices</td><td>20 % (10 % cada uno)</td></tr><tr><td>Taller</td><td>10 %</td></tr><tr><td>Trabajo para todo el semestre</td><td>20 %</td></tr><tr><td>Parcial</td><td>20 %</td></tr><tr><td>Final</td><td>30 %</td></tr><tr><td><strong>Total</strong></td><td><strong>100 %</strong></td></tr></tbody></table></div>
+        </section>
+
+        <section id="programacion" class="section slide">
+            <h2>4. ¿Qué es programar?</h2>
+<p>Es <strong>indicarle a la computadora lo que tiene que hacer</strong>: definir los pasos, escribirlos como código fuente, probarlos y mantenerlos.</p><div class="pipeline"><div class="pipeline-step">Problema<small>¿qué necesito?</small></div><span class="pipeline-arrow">→</span><div class="pipeline-step">Algoritmo<small>pasos ordenados</small></div><span class="pipeline-arrow">→</span><div class="pipeline-step">Código<small>lenguaje Python</small></div><span class="pipeline-arrow">→</span><div class="pipeline-step">Programa<small>la máquina lo ejecuta</small></div></div><p>Su objetivo es crear software, que ejecuta directamente el hardware u otro programa. <em>Adaptado de <a href="https://www.netec.com/que-es-programacion" target="_blank" rel="noopener">Netec</a>.</em></p>
+        </section>
+
+        <section id="importancia" class="section slide">
+            <h2>5. ¿Por qué es importante aprender a programar?</h2>
+<div class="key-ideas"><div class="key-idea"><h3>Enseña a pensar</h3><p>Obliga a dividir un problema en pasos claros.</p></div><div class="key-idea"><h3>Es un segundo lenguaje</h3><p>Permite comunicarse con las herramientas de la era digital.</p></div><div class="key-idea"><h3>Prepara para el cambio</h3><p>Ayuda a aprovechar la transformación tecnológica.</p></div><div class="key-idea"><h3>Abre oportunidades</h3><p>La industria tecnológica busca profesionales que sepan programar.</p></div></div>
+        </section>
+
+        <section id="paradigmas" class="section slide">
+            <h2>6. Tipos de programación: cómo se organiza el código</h2>
+<div class="grid-3"><div><div class="card card-primary"><h3>Imperativa</h3><ul class="feature-list"><li>Instrucciones en orden secuencial</li><li>Los comandos modifican el estado</li><li>Indica <strong>cómo</strong> llegar al resultado</li></ul></div></div><div><div class="card card-primary"><h3>Orientada a objetos</h3><ul class="feature-list"><li>Refleja conceptos del mundo real</li><li>Los objetos reúnen datos y funciones relacionadas</li></ul></div></div><div><div class="card card-primary"><h3>Funcional</h3><ul class="feature-list"><li>El cálculo es evaluar funciones</li><li>Evita cambiar el estado y los datos</li><li>Construye programas componiendo funciones</li></ul></div></div></div>
+        </section>
+
+        <section id="paradigmas-2" class="section slide">
+            <h2>7. Tipos de programación: cómo se expresa la solución</h2>
+<div class="grid-3"><div><div class="card card-primary"><h3>Lógica</h3><ul class="feature-list"><li>Se definen hechos y reglas</li><li>Un motor de inferencia deduce conclusiones</li></ul></div></div><div><div class="card card-primary"><h3>Declarativa</h3><ul class="feature-list"><li>Describe <strong>qué</strong> se quiere lograr</li><li>El sistema decide cómo ejecutarlo</li></ul></div></div><div><div class="card card-primary"><h3>Orientada a eventos</h3><ul class="feature-list"><li>Reacciona a acciones o cambios</li><li>Se usa en interfaces, videojuegos y sistemas interactivos</li></ul></div></div></div><div class="info-box">Python permite combinar varios paradigmas. En el curso usaremos sobre todo el <strong>imperativo</strong> y el <strong>orientado a objetos</strong>.</div>
+        </section>
+
+        <section id="lenguajes" class="section slide">
+            <h2>8. Lenguajes de programación</h2>
+<div class="table-wrap"><table><thead><tr><th>Lenguaje</th><th>Se destaca en</th></tr></thead><tbody><tr><td><strong>Python</strong></td><td>Sintaxis simple y legible; web, análisis de datos y aprendizaje automático</td></tr><tr><td>Java</td><td>Aplicaciones Android, empresariales y sistemas embebidos</td></tr><tr><td>C++</td><td>Alto rendimiento: videojuegos y software de sistemas</td></tr><tr><td>JavaScript</td><td>Interactividad en los navegadores web</td></tr><tr><td>Ruby</td><td>Desarrollo web con Ruby on Rails y scripting</td></tr><tr><td>Swift</td><td>Aplicaciones para iOS, macOS y otros sistemas de Apple</td></tr><tr><td>Rust</td><td>Alto rendimiento y seguridad en el manejo de memoria: software de sistemas, herramientas de línea de comandos y WebAssembly</td></tr></tbody></table></div>
+        </section>
+
+        <section id="por-que-python" class="section slide">
+            <h2>9. ¿Por qué Python?</h2>
+<div class="key-ideas"><div class="key-idea"><h3>Alto nivel</h3><p>Permite concentrarse en el problema y no en los detalles de la máquina.</p></div><div class="key-idea"><h3>Gran comunidad</h3><p>Hay muchas librerías, documentación y ejemplos.</p></div><div class="key-idea"><h3>Versátil</h3><p>Sirve para desarrollo, analítica y modelamiento.</p></div></div><div class="grid-2"><div><figure class="figura"><svg viewBox="0 0 550 359" role="img" aria-label="Índice TIOBE. Python 20,86 %; C 11,48 %; Java 8,89 %; C++ 8,35 %; C# 3,39 %; JavaScript 2,42 %; R 2,27 %; SQL 1,91 %; Visual Basic 1,88 %; Go 1,69 %; Rust 1,63 %" font-family="Inter, sans-serif" font-size="13.5"><text x="4" y="20" font-size="17" font-weight="700" fill="#f8fafc">Índice TIOBE</text><text x="4" y="41" font-size="13" fill="#94a3b8">Noviembre de 2026 · popularidad en buscadores</text><line x1="122" y1="53" x2="122" y2="353" stroke="#475569"/><g><title>1. Python: 20,86 %</title><text x="112" y="71" text-anchor="end" font-weight="700" fill="#f8fafc">1. Python</text><path d="M122 58h341.0q4 0 4 4v9q0 4 -4 4h-341.0z" fill="#38bdf8"/><text x="475.0" y="71" font-weight="700" fill="#f8fafc">20,86 %</text></g><g><title>2. C: 11,48 %</title><text x="112" y="98" text-anchor="end" font-weight="400" fill="#cbd5e1">2. C</text><path d="M122 85h185.9q4 0 4 4v9q0 4 -4 4h-185.9z" fill="#64748b"/><text x="319.9" y="98" font-weight="400" fill="#cbd5e1">11,48 %</text></g><g><title>3. Java: 8,89 %</title><text x="112" y="125" text-anchor="end" font-weight="400" fill="#cbd5e1">3. Java</text><path d="M122 112h143.0q4 0 4 4v9q0 4 -4 4h-143.0z" fill="#64748b"/><text x="277.0" y="125" font-weight="400" fill="#cbd5e1">8,89 %</text></g><g><title>4. C++: 8,35 %</title><text x="112" y="152" text-anchor="end" font-weight="400" fill="#cbd5e1">4. C++</text><path d="M122 139h134.1q4 0 4 4v9q0 4 -4 4h-134.1z" fill="#64748b"/><text x="268.1" y="152" font-weight="400" fill="#cbd5e1">8,35 %</text></g><g><title>5. C#: 3,39 %</title><text x="112" y="179" text-anchor="end" font-weight="400" fill="#cbd5e1">5. C#</text><path d="M122 166h52.1q4 0 4 4v9q0 4 -4 4h-52.1z" fill="#64748b"/><text x="186.1" y="179" font-weight="400" fill="#cbd5e1">3,39 %</text></g><g><title>6. JavaScript: 2,42 %</title><text x="112" y="206" text-anchor="end" font-weight="400" fill="#cbd5e1">6. JavaScript</text><path d="M122 193h36.0q4 0 4 4v9q0 4 -4 4h-36.0z" fill="#64748b"/><text x="170.0" y="206" font-weight="400" fill="#cbd5e1">2,42 %</text></g><g><title>7. R: 2,27 %</title><text x="112" y="233" text-anchor="end" font-weight="400" fill="#cbd5e1">7. R</text><path d="M122 220h33.5q4 0 4 4v9q0 4 -4 4h-33.5z" fill="#64748b"/><text x="167.5" y="233" font-weight="400" fill="#cbd5e1">2,27 %</text></g><g><title>8. SQL: 1,91 %</title><text x="112" y="260" text-anchor="end" font-weight="400" fill="#cbd5e1">8. SQL</text><path d="M122 247h27.6q4 0 4 4v9q0 4 -4 4h-27.6z" fill="#64748b"/><text x="161.6" y="260" font-weight="400" fill="#cbd5e1">1,91 %</text></g><g><title>9. Visual Basic: 1,88 %</title><text x="112" y="287" text-anchor="end" font-weight="400" fill="#cbd5e1">9. Visual Basic</text><path d="M122 274h27.1q4 0 4 4v9q0 4 -4 4h-27.1z" fill="#64748b"/><text x="161.1" y="287" font-weight="400" fill="#cbd5e1">1,88 %</text></g><g><title>10. Go: 1,69 %</title><text x="112" y="314" text-anchor="end" font-weight="400" fill="#cbd5e1">10. Go</text><path d="M122 301h24.0q4 0 4 4v9q0 4 -4 4h-24.0z" fill="#64748b"/><text x="158.0" y="314" font-weight="400" fill="#cbd5e1">1,69 %</text></g><g><title>11. Rust: 1,63 %</title><text x="112" y="341" text-anchor="end" font-weight="400" fill="#cbd5e1">11. Rust</text><path d="M122 328h23.0q4 0 4 4v9q0 4 -4 4h-23.0z" fill="#64748b"/><text x="157.0" y="341" font-weight="400" fill="#cbd5e1">1,63 %</text></g></svg><figcaption>Primeros 11 puestos. Se basa en resultados de búsqueda; no mide la cantidad de código ni cuál lenguaje es mejor. Fuente: <a href="https://www.tiobe.com/tiobe-index/" target="_blank" rel="noopener">TIOBE</a>.</figcaption></figure></div><div><figure class="figura"><svg viewBox="0 0 550 386" role="img" aria-label="Encuesta de Stack Overflow. JavaScript 62,0 %; SQL 58,4 %; HTML/CSS 58,2 %; Python 58,0 %; Bash/Shell 51,3 %; TypeScript 43,8 %; Java 27,6 %; C# 27,1 %; PowerShell 24,6 %; C++ 24,3 %; C 21,8 %; Rust 18,0 %" font-family="Inter, sans-serif" font-size="13.5"><text x="4" y="20" font-size="17" font-weight="700" fill="#f8fafc">Encuesta de Stack Overflow</text><text x="4" y="41" font-size="13" fill="#94a3b8">2026 · % que usó cada lenguaje en el último año</text><line x1="122" y1="53" x2="122" y2="380" stroke="#475569"/><g><title>1. JavaScript: 62,0 %</title><text x="112" y="71" text-anchor="end" font-weight="400" fill="#cbd5e1">1. JavaScript</text><path d="M122 58h341.0q4 0 4 4v9q0 4 -4 4h-341.0z" fill="#64748b"/><text x="475.0" y="71" font-weight="400" fill="#cbd5e1">62,0 %</text></g><g><title>2. SQL: 58,4 %</title><text x="112" y="98" text-anchor="end" font-weight="400" fill="#cbd5e1">2. SQL</text><path d="M122 85h321.0q4 0 4 4v9q0 4 -4 4h-321.0z" fill="#64748b"/><text x="455.0" y="98" font-weight="400" fill="#cbd5e1">58,4 %</text></g><g><title>3. HTML/CSS: 58,2 %</title><text x="112" y="125" text-anchor="end" font-weight="400" fill="#cbd5e1">3. HTML/CSS</text><path d="M122 112h319.9q4 0 4 4v9q0 4 -4 4h-319.9z" fill="#64748b"/><text x="453.9" y="125" font-weight="400" fill="#cbd5e1">58,2 %</text></g><g><title>4. Python: 58,0 %</title><text x="112" y="152" text-anchor="end" font-weight="700" fill="#f8fafc">4. Python</text><path d="M122 139h318.7q4 0 4 4v9q0 4 -4 4h-318.7z" fill="#38bdf8"/><text x="452.7" y="152" font-weight="700" fill="#f8fafc">58,0 %</text></g><g><title>5. Bash/Shell: 51,3 %</title><text x="112" y="179" text-anchor="end" font-weight="400" fill="#cbd5e1">5. Bash/Shell</text><path d="M122 166h281.5q4 0 4 4v9q0 4 -4 4h-281.5z" fill="#64748b"/><text x="415.5" y="179" font-weight="400" fill="#cbd5e1">51,3 %</text></g><g><title>6. TypeScript: 43,8 %</title><text x="112" y="206" text-anchor="end" font-weight="400" fill="#cbd5e1">6. TypeScript</text><path d="M122 193h239.7q4 0 4 4v9q0 4 -4 4h-239.7z" fill="#64748b"/><text x="373.7" y="206" font-weight="400" fill="#cbd5e1">43,8 %</text></g><g><title>7. Java: 27,6 %</title><text x="112" y="233" text-anchor="end" font-weight="400" fill="#cbd5e1">7. Java</text><path d="M122 220h149.6q4 0 4 4v9q0 4 -4 4h-149.6z" fill="#64748b"/><text x="283.6" y="233" font-weight="400" fill="#cbd5e1">27,6 %</text></g><g><title>8. C#: 27,1 %</title><text x="112" y="260" text-anchor="end" font-weight="400" fill="#cbd5e1">8. C#</text><path d="M122 247h146.8q4 0 4 4v9q0 4 -4 4h-146.8z" fill="#64748b"/><text x="280.8" y="260" font-weight="400" fill="#cbd5e1">27,1 %</text></g><g><title>9. PowerShell: 24,6 %</title><text x="112" y="287" text-anchor="end" font-weight="400" fill="#cbd5e1">9. PowerShell</text><path d="M122 274h132.9q4 0 4 4v9q0 4 -4 4h-132.9z" fill="#64748b"/><text x="266.9" y="287" font-weight="400" fill="#cbd5e1">24,6 %</text></g><g><title>10. C++: 24,3 %</title><text x="112" y="314" text-anchor="end" font-weight="400" fill="#cbd5e1">10. C++</text><path d="M122 301h131.2q4 0 4 4v9q0 4 -4 4h-131.2z" fill="#64748b"/><text x="265.2" y="314" font-weight="400" fill="#cbd5e1">24,3 %</text></g><g><title>11. C: 21,8 %</title><text x="112" y="341" text-anchor="end" font-weight="400" fill="#cbd5e1">11. C</text><path d="M122 328h117.3q4 0 4 4v9q0 4 -4 4h-117.3z" fill="#64748b"/><text x="251.3" y="341" font-weight="400" fill="#cbd5e1">21,8 %</text></g><g><title>12. Rust: 18,0 %</title><text x="112" y="368" text-anchor="end" font-weight="400" fill="#cbd5e1">12. Rust</text><path d="M122 355h96.2q4 0 4 4v9q0 4 -4 4h-96.2z" fill="#64748b"/><text x="230.2" y="368" font-weight="400" fill="#cbd5e1">18,0 %</text></g></svg><figcaption>Primeros 12 puestos. 14.099 respuestas; se podían elegir varios, por eso no suman 100 %. Fuente: <a href="https://survey.stackoverflow.co/2026/technology/data/languages" target="_blank" rel="noopener">Stack Overflow</a>.</figcaption></figure></div></div>
+        </section>
+
+        <section id="python-en-accion" class="section slide">
+            <h2>10. Python en acción</h2>
+<p>Los resultados cambian según lo que se mida: Python es <strong>1.º en TIOBE</strong> y <strong>4.º en la encuesta de Stack Overflow</strong>, donde casi 6 de cada 10 personas dijeron que lo usaron. En ciencia de datos, además, ofrece librerías como pandas y scikit-learn.</p><div class="grid-2"><div class="code-block"><div class="code-header"><span>promedio.py</span><a class="code-download" href="../ejemplos/clase-00/promedio.py" download aria-label="Descargar promedio.py con comentarios">Descargar .py</a></div>
+<pre><code class="language-python">notas = [4.2, 3.5, 4.7, 2.9, 4.0]
+promedio = sum(notas) / len(notas)
+print(f"Promedio del grupo: {promedio:.2f}")
+print(f"Aprobados: {sum(n &gt;= 3 for n in notas)} de {len(notas)}")</code></pre></div><div class="code-block"><div class="code-header"><span>salida · Python 3.15.2</span></div>
+<pre><code class="language-plaintext">Promedio del grupo: 3.86
+Aprobados: 4 de 5</code></pre></div></div><div class="tip-box"><strong>Próxima clase:</strong> instalaremos Python y PyCharm. Trae tu computador con 10 GB libres.</div>
+        </section>
+
+        <nav class="class-footer-nav" data-course-footer aria-label="Navegación entre clases"></nav>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+    <script src="../assets/course.js"></script>
+    <script src="../assets/presentation.js"></script>
+</body>
+</html>

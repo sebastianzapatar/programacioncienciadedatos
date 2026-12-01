@@ -1,0 +1,44 @@
+# No agregues reglas generales como *.csv, *.zip, *.lock, *.html o datos/:
+# el sitio publica esos archivos para que los estudiantes los descarguen.
+
+# --- Sistema operativo ---
+.DS_Store
+._*
+Thumbs.db
+Desktop.ini
+
+# --- Editores ---
+.idea/
+*.iml
+.vscode/
+*.swp
+*~
+
+# --- Python: entornos y caché ---
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# --- Contraseñas y configuración privada ---
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# --- Configuración personal de Claude Code ---
+.claude/settings.local.json
+
+# --- Archivos que se crean al ejecutar los ejemplos ---
+# Lo genera clase-08/interactiva.py en la carpeta desde donde se ejecuta
+resultados_interactivos.html
+
+# --- Temporales ---
+# Archivos que Office crea mientras un documento está abierto
+~$*
+*.log
+*.tmp

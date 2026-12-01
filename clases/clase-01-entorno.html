@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clase 1: Python y PyCharm | Programación para la Ciencia de Datos</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/atom-one-dark.min.css">
+    <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body data-week="1">
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    <aside class="sidebar">
+        <div class="logo">
+            <a href="../index.html">
+                <p class="brand"><span class="brand-logo" data-logo="56"></span><span class="brand-name">PPCD</span></p>
+                <p class="logo-subtitle">Programación para la Ciencia de Datos · <span data-semestre></span></p>
+            </a>
+        </div>
+        <a href="../index.html" class="back-link"><span data-icon="home"></span>Portal del Curso</a>
+        <button type="button" class="present-btn" id="toggle-slides-btn" aria-pressed="false">
+            <span data-icon="presentation"></span>Modo Presentación <kbd>P</kbd>
+        </button>
+
+        <nav>
+            <div class="nav-group-title">Contenido de la Clase</div>
+            <ul>
+                <li><a href="#portada" class="active">Portada</a></li>
+                <li><a href="#piezas">1. Las piezas</a></li>
+                <li><a href="#version">2. ¿Qué versión?</a></li>
+                <li><a href="#novedades">3. Novedades de 3.15</a></li>
+                <li><a href="#novedades-2">4. Más novedades</a></li>
+                <li><a href="#python-windows">5. Python en Windows</a></li>
+                <li><a href="#python-mac">6. Python en macOS y Linux</a></li>
+                <li><a href="#verificar">7. Comprobar Python</a></li>
+                <li><a href="#pycharm">8. ¿Qué es PyCharm?</a></li>
+                <li><a href="#ventajas">9. Ventajas</a></li>
+                <li><a href="#comparacion">10. Comparación</a></li>
+                <li><a href="#requisitos">11. Requisitos</a></li>
+                <li><a href="#descarga">12. Qué descargar</a></li>
+                <li><a href="#pycharm-instalar">13. Instalar PyCharm</a></li>
+                <li><a href="#uv">14. ¿Por qué usar uv?</a></li>
+                <li><a href="#uv-para-que">15. ¿Para qué usar uv?</a></li>
+                <li><a href="#uv-instalar">16. Instalar uv</a></li>
+                <li><a href="#uv-requirements">17. uv o requirements.txt</a></li>
+                <li><a href="#uv-ejemplo">18. Pides 1, llegan 4</a></li>
+                <li><a href="#uv-archivos">19. Archivos clave</a></li>
+                <li><a href="#uv-poetry">20. uv o Poetry</a></li>
+                <li><a href="#uv-velocidad">21. ¿Qué tan rápido es?</a></li>
+                <li><a href="#primer-proyecto">22. Primer proyecto</a></li>
+                <li><a href="#ejecutar">23. Primer programa</a></li>
+                <li><a href="#atajos">24. Atajos</a></li>
+                <li><a href="#depurador">25. Depurador</a></li>
+                <li><a href="#librerias">26. Instalar librerías</a></li>
+                <li><a href="#lista-librerias">27. Librerías del curso</a></li>
+                <li><a href="#notebooks">28. Notebooks</a></li>
+                <li><a href="#problemas">29. Problemas frecuentes</a></li>
+                <li><a href="#actividad">30. Actividad</a></li>
+                <li><a href="#fuentes">31. Fuentes</a></li>
+            </ul>
+            <div data-course-nav></div>
+        </nav>
+
+        <div class="sidebar-footer">Python 3.15 · PyCharm 2026.3</div>
+    </aside>
+
+    <main class="content" id="contenido">
+
+        <header id="portada" class="hero slide">
+            <div class="hero-badge">Clase 01 · Entorno de trabajo</div>
+            <h1>Instalemos <span class="gradient-text">Python 3.15</span> y <span class="gradient-text">PyCharm</span></h1>
+            <p>Al terminar tendrás Python, PyCharm, uv y un proyecto propio con las librerías que usaremos en el curso.</p>
+            <div class="hero-meta"><span class="meta-pill"><span data-icon="code"></span>Python 3.15.2 · 25 oct 2026</span><span class="meta-pill"><span data-icon="wrench"></span>PyCharm 2026.3.0.2 · 24 nov 2026</span><span class="meta-pill"><span data-icon="zap"></span>uv 0.13.10 · 24 nov 2026</span><span class="meta-pill"><span data-icon="clock"></span>Versiones revisadas el 1 dic 2026</span></div>
+            <button type="button" class="hero-present" data-start-slides><span data-icon="presentation"></span>Iniciar presentación</button>
+        </header>
+
+        <section id="piezas" class="section slide">
+            <h2>1. ¿Qué vamos a instalar?</h2>
+<div class="pipeline"><div class="pipeline-step">Tu código<small>archivo .py</small></div><span class="pipeline-arrow">→</span><div class="pipeline-step">PyCharm<small>escribir, ejecutar y depurar</small></div><span class="pipeline-arrow">→</span><div class="pipeline-step">Python 3.15<small>interpreta el código</small></div><span class="pipeline-arrow">→</span><div class="pipeline-step">Resultado<small>texto, tablas o gráficas</small></div></div><div class="grid-3"><div><div class="card card-primary"><h3>Python</h3><p>Es el <strong>intérprete</strong>, el programa que entiende y ejecuta tu código. Sin él, nada funciona.</p></div></div><div><div class="card card-accent"><h3>PyCharm</h3><p>Es el <strong>IDE</strong>, el espacio donde escribes, ejecutas y corriges tu código.</p></div></div><div><div class="card card-success"><h3>Librerías</h3><p>Son <strong>herramientas adicionales</strong>, como pandas. Se instalan en cada proyecto.</p></div></div></div><div class="analogy-box"><strong>Una comparación:</strong> Python es el motor, PyCharm es el tablero y las librerías son los accesorios.</div>
+        </section>
+
+        <section id="version" class="section slide">
+            <h2>2. ¿Qué versión de Python usaremos?</h2>
+<div class="table-wrap"><table><thead><tr><th>Versión</th><th>Última revisión</th><th>Recibe soporte hasta</th><th>En el curso</th></tr></thead><tbody><tr><td><strong>3.15</strong></td><td><strong>3.15.2</strong> · 25 oct 2026</td><td>Octubre de 2031</td><td><strong>La que usaremos</strong></td></tr><tr><td>3.14</td><td>3.14.10 · 25 oct 2026</td><td>Octubre de 2030</td><td>Alternativa si algo falla</td></tr><tr><td>3.13</td><td>3.13.18 · 25 oct 2026</td><td>Octubre de 2029</td><td>Versión de los notebooks originales</td></tr></tbody></table></div><div class="grid-2"><div><div class="card card-primary"><h3>Cómo leer 3.15.2</h3><ul class="feature-list"><li><strong>3</strong>: versión principal</li><li><strong>15</strong>: trae funciones nuevas</li><li><strong>2</strong>: correcciones de errores y seguridad</li></ul></div></div><div><div class="card card-success"><h3>¿Funciona con lo que usaremos?</h3><ul class="feature-list"><li>PyCharm 2026.3 admite de Python 3.9 a 3.15</li><li>NumPy, pandas, Matplotlib y scikit-learn tienen versiones listas para 3.15</li><li>Para el juego usaremos <code>pygame-ce</code></li></ul></div></div></div><div class="warn-box">Descarga la versión estable. Las marcadas como <strong>alpha</strong>, <strong>beta</strong> o <strong>rc</strong> son de prueba.</div>
+        </section>
+
+        <section id="novedades" class="section slide">
+            <h2>3. Novedades de Python 3.15</h2>
+<div class="grid-2"><div><div><div class="code-block"><div class="code-header"><span>errores más claros</span><a class="code-download" href="../ejemplos/clase-01/errores_claros.py" download aria-label="Descargar errores_claros.py con comentarios">Descargar .py</a></div>
+<pre><code class="language-python">notas = [4.2, 3.5]
+notas.push(4.7)</code></pre></div><div class="code-block ajustar"><div class="code-header"><span>salida · Python 3.15.2</span></div>
+<pre><code class="language-plaintext">AttributeError: 'list' object has no attribute 'push'. Did you mean '.append'?</code></pre></div><p>Si el método no existe, Python sugiere el equivalente.</p></div></div><div><div><div class="code-block"><div class="code-header"><span>frozendict: un diccionario que no cambia</span><a class="code-download" href="../ejemplos/clase-01/diccionario_fijo.py" download aria-label="Descargar diccionario_fijo.py con comentarios">Descargar .py</a></div>
+<pre><code class="language-python">config = frozendict(iva=19, moneda="COP")
+print(config["iva"])
+config["iva"] = 0</code></pre></div><div class="code-block ajustar"><div class="code-header"><span>salida · Python 3.15.2</span></div>
+<pre><code class="language-plaintext">19
+TypeError: 'frozendict' object does not support item assignment</code></pre></div></div></div></div>
+        </section>
+
+        <section id="novedades-2" class="section slide">
+            <h2>4. Más novedades de Python 3.15</h2>
+<div class="grid-2"><div><div><div class="code-block"><div class="code-header"><span>unir listas con * (PEP 798)</span><a class="code-download" href="../ejemplos/clase-01/unir_listas.py" download aria-label="Descargar unir_listas.py con comentarios">Descargar .py</a></div>
+<pre><code class="language-python">grupos = [[4.2, 3.5], [4.7], [2.9]]
+print([*g for g in grupos])</code></pre></div><div class="code-block"><div class="code-header"><span>salida · Python 3.15.2</span></div>
+<pre><code class="language-plaintext">[4.2, 3.5, 4.7, 2.9]</code></pre></div></div></div><div><div><div class="code-block"><div class="code-header"><span>carga diferida (PEP 810)</span><a class="code-download" href="../ejemplos/clase-01/carga_diferida.py" download aria-label="Descargar carga_diferida.py con comentarios">Descargar .py</a></div>
+<pre><code class="language-python">lazy import json   # aún no se carga
+print(json.loads('{"nota": 4.5}'))  # se carga aquí</code></pre></div><div class="code-block"><div class="code-header"><span>salida · Python 3.15.2</span></div>
+<pre><code class="language-plaintext">{'nota': 4.5}</code></pre></div></div></div></div><p>Además, los archivos de texto se abren en <strong>UTF-8</strong> si no indicas otra codificación (PEP 686). Más en <a href="https://docs.python.org/3.15/whatsnew/3.15.html" target="_blank" rel="noopener">las novedades oficiales</a>.</p>
+        </section>
+
+        <section id="python-windows" class="section slide">
+            <h2>5. Instalar Python en Windows 10 u 11</h2>
+<div class="grid-2"><div><div class="card card-primary"><h3>Opción recomendada: Python Install Manager</h3><ol class="steps"><li>Entra a <a href="https://www.python.org/downloads/" target="_blank" rel="noopener">python.org/downloads</a> o búscalo en <a href="https://apps.microsoft.com/detail/9NQ7512CXL7T" target="_blank" rel="noopener">Microsoft Store</a>. Es el mismo programa.</li><li>Instálalo y abre una terminal <strong>nueva</strong>.</li><li>Instala Python 3.15 y comprueba que aparezca en la lista:</li></ol><div class="code-block"><div class="code-header"><span>PowerShell</span></div>
+<pre><code class="language-powershell">py install 3.15
+py list
+py -V:3.15 --version</code></pre></div></div></div><div><div class="card card-warning"><h3>Otra opción: instalador .exe</h3><ol class="steps"><li>Abre la página de <a href="https://www.python.org/downloads/release/python-3152/" target="_blank" rel="noopener">Python 3.15.2</a> y descarga <strong>Windows installer (64-bit)</strong>.</li><li>Antes de instalar, marca <strong>Add python.exe to PATH</strong>.</li><li>Pulsa <strong>Install Now</strong>.</li></ol><p>Este instalador todavía existe para 3.15, pero dejará de publicarse desde Python 3.16.</p></div></div></div><div class="warn-box"><strong>Usa solo una opción.</strong> Si ya tenías el antiguo <em>Python launcher</em>, desinstálalo antes de usar el Install Manager: los dos usan el comando <code>py</code>.</div>
+        </section>
+
+        <section id="python-mac" class="section slide">
+            <h2>6. Instalar Python en macOS y Linux</h2>
+<div class="grid-2"><div><div class="card card-primary"><h3>macOS 10.15 o posterior</h3><ol class="steps"><li>En <a href="https://www.python.org/downloads/release/python-3152/" target="_blank" rel="noopener">Python 3.15.2</a>, descarga <code>python-3.15.2-macos11.pkg</code>. Sirve para Intel y Apple Silicon.</li><li>Ábrelo y sigue el asistente. Necesitas permisos de administrador.</li><li>En <strong>Aplicaciones → Python 3.15</strong>, haz doble clic en <strong>Install Certificates.command</strong>.</li></ol><div class="code-block"><div class="code-header"><span>Terminal</span></div>
+<pre><code class="language-bash">python3.15 --version</code></pre></div></div></div><div><div class="card card-accent"><h3>Linux</h3><p>Las distribuciones no siempre incluyen la última versión. Una alternativa es <a href="https://docs.astral.sh/uv/getting-started/installation/" target="_blank" rel="noopener">instalar uv</a>, que permite agregar Python 3.15:</p><div class="code-block"><div class="code-header"><span>Terminal</span></div>
+<pre><code class="language-bash">uv python install 3.15
+uv python list</code></pre></div><p>No reemplaces el Python del sistema: otros programas dependen de él.</p></div></div></div><div class="warn-box"><strong>No omitas los certificados en macOS.</strong> Sin ese paso, Python puede mostrar <code>CERTIFICATE_VERIFY_FAILED</code> al descargar datos de internet.</div>
+        </section>
+
+        <section id="verificar" class="section slide">
+            <h2>7. Comprobemos que Python funciona</h2>
+<div class="grid-2"><div><div><div class="code-block"><div class="code-header"><span>Windows · PowerShell</span></div>
+<pre><code class="language-powershell">py -V:3.15 --version
+py -V:3.15</code></pre></div><div class="code-block"><div class="code-header"><span>macOS · Terminal</span></div>
+<pre><code class="language-bash">python3.15 --version
+python3.15</code></pre></div></div></div><div><div class="card card-success"><h3>¿Qué debe aparecer?</h3><ul class="feature-list"><li>El primer comando muestra <code>Python 3.15.2</code> o una revisión posterior de 3.15</li><li>El segundo abre la consola interactiva, que empieza con <code>&gt;&gt;&gt;</code></li><li>Escribe <code>2 + 3</code> y pulsa Enter</li><li>Sal con <code>exit()</code></li></ul></div></div></div><div class="info-box">Puedes tener varias versiones de Python instaladas. Cada proyecto usa la que elijas.</div>
+        </section>
+
+        <section id="pycharm" class="section slide">
+            <h2>8. ¿Qué es PyCharm?</h2>
+<p>Es un <strong>entorno de desarrollo (IDE)</strong> de JetBrains para Python. Antes había dos ediciones, <em>Community</em> y <em>Professional</em>. <strong>Desde 2025 hay un solo PyCharm.</strong></p><div class="grid-2"><div><div class="card card-success"><h3>Gratis</h3><ul class="feature-list"><li>Escribir y ejecutar código Python</li><li>Autocompletado y análisis del código</li><li>Ejecutar y depurar notebooks de Jupyter</li><li><strong>Cubre lo que necesitamos en el curso</strong></li></ul></div></div><div><div class="card card-accent"><h3>Con suscripción Pro</h3><ul class="feature-list"><li>Soporte avanzado para Django, Flask y FastAPI</li><li>Bases de datos y celdas SQL</li><li>Trabajo en servidores y notebooks remotos</li><li>Tablas dinámicas en notebooks</li></ul></div></div></div><div class="info-box">La instalación incluye <strong>30 días de Pro</strong>. Al terminar, puedes seguir gratis con las funciones básicas. JetBrains también ofrece sus IDE profesionales gratis a estudiantes que se acrediten con correo institucional, carné u otro documento oficial: <a href="https://www.jetbrains.com/academy/student-pack/" target="_blank" rel="noopener">consulta las condiciones</a>.</div>
+        </section>
+
+        <section id="ventajas" class="section slide">
+            <h2>9. Ventajas de usar PyCharm</h2>
+<div class="key-ideas"><div class="key-idea"><h3>Detecta errores al escribir</h3><p>Marca nombres mal escritos, importaciones que faltan y código sin usar antes de ejecutar.</p></div><div class="key-idea"><h3>Autocompleta con contexto</h3><p>Sugiere métodos y parámetros según el objeto que estés usando.</p></div><div class="key-idea"><h3>Permite depurar paso a paso</h3><p>Puedes pausar el programa y ver cuánto vale cada variable.</p></div><div class="key-idea"><h3>Separa cada proyecto</h3><p>Crea un <code>.venv</code> para que las librerías de un proyecto no afecten a otro.</p></div><div class="key-idea"><h3>Reúne las herramientas</h3><p>Editor, terminal, paquetes, notebooks y Git están en una sola ventana.</p></div><div class="key-idea"><h3>Cambia nombres sin romper el código</h3><p>Renombra una variable o función en todos los lugares donde se usa.</p></div></div><div class="tip-box"><strong>En clase:</strong> con todos en el mismo entorno, es más fácil seguir los ejemplos y resolver errores.</div>
+        </section>
+
+        <section id="comparacion" class="section slide">
+            <h2>10. ¿Cuándo conviene usar PyCharm?</h2>
+<div class="table-wrap"><table><thead><tr><th>Herramienta</th><th>Punto fuerte</th><th>Para tener en cuenta</th><th>Ideal para</th></tr></thead><tbody><tr><td><strong>PyCharm</strong></td><td>Trae integradas las herramientas para Python</td><td>Ocupa más espacio y memoria</td><td>Proyectos completos y este curso</td></tr><tr><td>VS Code</td><td>Es ligero y sirve para muchos lenguajes</td><td>Python y Jupyter requieren extensiones</td><td>Trabajar con varios lenguajes</td></tr><tr><td>JupyterLab</td><td>Combina código, texto y gráficas</td><td>Ejecutar celdas en desorden puede confundir</td><td>Explorar datos</td></tr><tr><td>IDLE</td><td>Viene con el instalador de python.org</td><td>Tiene pocas herramientas para proyectos</td><td>Pruebas cortas</td></tr><tr><td>Google Colab</td><td>Funciona en el navegador</td><td>Necesita internet y la sesión es temporal</td><td>Trabajar sin instalar nada</td></tr></tbody></table></div><div class="info-box">Los archivos <code>.py</code> y <code>.ipynb</code> no dependen del editor: puedes abrirlos en otras herramientas.</div>
+        </section>
+
+        <section id="requisitos" class="section slide">
+            <h2>11. Antes de instalar PyCharm 2026.3</h2>
+<div class="table-wrap"><table><thead><tr><th>Requisito</th><th>Lo que pide JetBrains</th></tr></thead><tbody><tr><td>Memoria</td><td>8 GB en total, con 3 GB disponibles para PyCharm</td></tr><tr><td>Disco</td><td>10 GB libres</td></tr><tr><td>Procesador</td><td>x86_64 o ARM64, con 4 núcleos</td></tr><tr><td>Windows</td><td>10 u 11</td></tr><tr><td>macOS</td><td>26 o 27</td></tr><tr><td>Linux</td><td>Ubuntu 24.04 o 26.04, Fedora 44 o 45, Debian 13 o Amazon Linux 2023</td></tr></tbody></table></div><div class="info-box">Son los requisitos que publica JetBrains para PyCharm 2026.3. PyCharm ya incluye Java, no tienes que instalarlo.</div>
+        </section>
+
+        <section id="descarga" class="section slide">
+            <h2>12. ¿Qué archivo de PyCharm descargo?</h2>
+<div class="grid-2"><div><div class="card card-primary"><h3>¿Qué archivo descargo?</h3><ul class="feature-list"><li><strong>Windows:</strong> <code>.exe</code>, x64 o ARM64 (cerca de 1 GB)</li><li><strong>Mac con chip M:</strong> <code>.dmg</code> para Apple Silicon (1,3 GB)</li><li><strong>Mac con Intel:</strong> <code>.dmg</code> para Intel (1,4 GB)</li></ul></div></div><div><div class="card card-warning"><h3>¿Tu macOS es anterior a 26?</h3><p>Busca una versión compatible en <a href="https://www.jetbrains.com/pycharm/download/other.html" target="_blank" rel="noopener">versiones anteriores</a>. Antes de instalarla, revisa sus requisitos y si admite Python 3.15. Si no lo admite, usa Python 3.14.</p></div></div></div><div class="tip-box">Son archivos grandes. <strong>Descárgalos antes de clase.</strong></div>
+        </section>
+
+        <section id="pycharm-instalar" class="section slide">
+            <h2>13. Instalar PyCharm</h2>
+<div class="grid-3"><div><div class="card card-primary"><h3>Windows</h3><ol class="steps"><li>Descarga el <code>.exe</code> de <a href="https://www.jetbrains.com/pycharm/download/" target="_blank" rel="noopener">jetbrains.com/pycharm</a>.</li><li>Ábrelo y sigue el asistente.</li><li>Activa el acceso directo y la asociación con <code>.py</code> si los quieres.</li><li>Termina y abre PyCharm.</li></ol></div></div><div><div class="card card-accent"><h3>macOS</h3><ol class="steps"><li>Descarga el <code>.dmg</code> para tu procesador.</li><li>Ábrelo.</li><li>Arrastra <strong>PyCharm</strong> a <strong>Applications</strong>.</li><li>Abre PyCharm desde Aplicaciones.</li></ol></div></div><div><div class="card card-success"><h3>Linux</h3><ol class="steps"><li>Instala <a href="https://www.jetbrains.com/toolbox-app/" target="_blank" rel="noopener">Toolbox App</a>.</li><li>Busca PyCharm e instálalo.</li></ol><p>También puedes usar Snap, aunque JetBrains recomienda Toolbox:</p><div class="code-block"><div class="code-header"><span>Terminal</span></div>
+<pre><code class="language-bash">sudo snap install pycharm --classic</code></pre></div></div></div></div><div class="tip-box"><strong>Toolbox App</strong> también funciona en Windows y macOS. Sirve para instalar PyCharm, actualizarlo y elegir una versión anterior.</div>
+        </section>
+
+        <section id="uv" class="section slide">
+            <h2>14. ¿Qué es uv y por qué usarlo?</h2>
+<p><strong>uv</strong> es una herramienta de terminal que administra <strong>todo el proyecto de Python</strong>: la versión de Python, el entorno, las librerías y la ejecución.</p><div class="analogy-box"><strong>pip instala paquetes; uv es como un director de obra:</strong> mira los planos del proyecto, consigue los materiales exactos, prepara el taller y ejecuta el trabajo en el entorno correcto.</div><div class="key-ideas"><div class="key-idea"><h3>Una sola herramienta</h3><p>Reúne tareas que antes se hacían con <code>pip</code>, <code>venv</code>, <code>pipx</code> y <code>pyenv</code>.</p></div><div class="key-idea"><h3>Crea el entorno</h3><p>Prepara <code>.venv</code>. No tienes que crearlo ni activarlo a mano.</p></div><div class="key-idea"><h3>Las mismas versiones</h3><p><code>uv.lock</code> guarda las versiones exactas. Así se evita el “en mi computador sí funciona”.</p></div><div class="key-idea"><h3>Ejecuta donde corresponde</h3><p><code>uv run</code> usa el entorno del proyecto aunque no lo hayas activado.</p></div><div class="key-idea"><h3>También instala Python</h3><p>Puede descargar la versión que necesita el proyecto.</p></div><div class="key-idea"><h3>Es rápido</h3><p>Guarda los paquetes descargados para reutilizarlos en otros proyectos.</p></div></div>
+        </section>
+
+        <section id="uv-para-que" class="section slide">
+            <h2>15. ¿Para qué usar uv? Un comando para cada tarea</h2>
+<div class="table-wrap"><table><thead><tr><th>Quiero…</th><th>Comando</th></tr></thead><tbody><tr><td>Instalar Python 3.15</td><td><code>uv python install 3.15</code></td></tr><tr><td>Crear un proyecto</td><td><code>uv init --no-package --author-from none mi_proyecto</code></td></tr><tr><td>Agregar una librería</td><td><code>uv add pandas</code></td></tr><tr><td>Agregar una herramienta solo para desarrollo</td><td><code>uv add --dev pytest</code></td></tr><tr><td>Quitar una librería</td><td><code>uv remove pandas</code></td></tr><tr><td>Preparar el entorno según <code>uv.lock</code></td><td><code>uv sync</code></td></tr><tr><td>Ejecutar un programa</td><td><code>uv run main.py</code></td></tr><tr><td>Ver qué librería trajo a cuál</td><td><code>uv tree</code></td></tr><tr><td>Usar una herramienta sin agregarla al proyecto</td><td><code>uvx ruff check .</code></td></tr></tbody></table></div><div class="warn-box"><strong>Cuida tus datos:</strong> al crear un proyecto, <code>uv init</code> puede copiar tu nombre y correo de Git en <code>pyproject.toml</code>. <code>--author-from none</code> lo evita. Revisa ese archivo antes de publicar el proyecto.</div>
+        </section>
+
+        <section id="uv-instalar" class="section slide">
+            <h2>16. Instalar uv</h2>
+<p>Instálalo como <strong>herramienta de terminal</strong>, no como una librería del proyecto.</p><div class="grid-2"><div><div class="code-block ajustar"><div class="code-header"><span>Windows · PowerShell</span></div>
+<pre><code class="language-powershell">powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+
+# otra opción: WinGet
+winget install --id=astral-sh.uv -e</code></pre></div></div><div><div class="code-block ajustar"><div class="code-header"><span>macOS / Linux · Terminal</span></div>
+<pre><code class="language-bash">curl -LsSf https://astral.sh/uv/install.sh | sh
+
+# otra opción en macOS: Homebrew
+brew install uv</code></pre></div></div></div><div class="grid-2"><div><div class="card card-success"><h3>Comprueba la instalación</h3><p>Abre una terminal <strong>nueva</strong> y ejecuta:</p><div class="code-block"><div class="code-header"><span>Terminal</span></div>
+<pre><code class="language-bash">uv --version
+uv python install 3.15</code></pre></div></div></div><div><div class="card card-warning"><h3>Ten en cuenta</h3><ul class="feature-list"><li>Usa <strong>una sola</strong> forma de instalarlo</li><li>Si ya usas pipx, también sirve <code>pipx install uv</code></li><li>Evita <code>pip install uv</code> en el Python global</li><li>Si ya instalaste Python 3.15, uv puede usarlo</li></ul></div></div></div>
+        </section>
+
+        <section id="uv-requirements" class="section slide">
+            <h2>17. ¿Por qué uv y no solo requirements.txt?</h2>
+<div class="analogy-box"><strong>Para pensar:</strong> si yo instalo las librerías hoy y ustedes en dos meses, ¿tendremos exactamente las mismas versiones?</div><div class="table-wrap"><table><thead><tr><th></th><th>pip + <code>requirements.txt</code></th><th>uv + <code>pyproject.toml</code> + <code>uv.lock</code></th></tr></thead><tbody><tr><td>Describe el proyecto</td><td>No, solo sus paquetes</td><td>Sí: nombre, versión de Python y librerías</td></tr><tr><td>Distingue lo que pediste de lo que llegó después</td><td><code>pip freeze</code> lo mezcla todo</td><td>Lo que pides va en <code>pyproject.toml</code>; todo lo instalado, en <code>uv.lock</code></td></tr><tr><td>Fija todas las versiones</td><td>Solo si las incluyes y actualizas el archivo</td><td>Sí, uv las guarda en <code>uv.lock</code></td></tr><tr><td>Sirve en varios sistemas</td><td>Uno creado con <code>pip freeze</code> refleja un solo entorno</td><td>Un mismo <code>uv.lock</code> contempla varios sistemas</td></tr><tr><td>Entorno</td><td>Se crea y se activa aparte</td><td>uv lo crea y lo usa</td></tr></tbody></table></div><div class="info-box"><code>requirements.txt</code> <strong>no está mal</strong>: es sencillo, muy conocido y útil en proyectos pequeños o plataformas que lo piden. Si necesitas uno, créalo con <code>uv export --format requirements.txt -o requirements.txt</code>. No edites los dos por separado.</div>
+        </section>
+
+        <section id="uv-ejemplo" class="section slide">
+            <h2>18. Pides una librería y se instalan cuatro</h2>
+<div class="grid-2"><div><div><div class="code-block"><div class="code-header"><span>Terminal</span></div>
+<pre><code class="language-bash">uv add pandas
+uv tree</code></pre></div><div class="code-block"><div class="code-header"><span>pyproject.toml · lo que pediste</span></div>
+<pre><code class="language-toml">dependencies = [
+    "pandas&gt;=3.1.2",
+]</code></pre></div></div></div><div><div class="code-block"><div class="code-header"><span>salida de uv tree</span></div>
+<pre><code class="language-plaintext">curso-ppcd v0.1.0
+└── pandas v3.1.2
+    ├── numpy v2.5.5
+    └── python-dateutil v4.0.0
+        └── tzdata v2026.6</code></pre></div></div></div><div class="grid-2"><div><div class="card card-primary"><h3>Directa</h3><p><strong>pandas</strong>: la pediste tú.</p></div></div><div><div class="card card-accent"><h3>Transitivas</h3><p><strong>numpy, python-dateutil y tzdata</strong>: pandas las necesita, directa o indirectamente.</p></div></div></div><div class="tip-box">Si mañana quitas pandas con <code>uv remove pandas</code>, uv también quita las otras tres si nada más las necesita. <code>pip uninstall pandas</code> quitaría solo pandas.</div>
+        </section>
+
+        <section id="uv-archivos" class="section slide">
+            <h2>19. ¿Qué hace cada archivo?</h2>
+<div class="pipeline"><div class="pipeline-step">1 · Declaras<small>pyproject.toml</small></div><span class="pipeline-arrow">→</span><div class="pipeline-step">2 · uv resuelve<small>uv.lock</small></div><span class="pipeline-arrow">→</span><div class="pipeline-step">3 · uv sincroniza<small>.venv/</small></div><span class="pipeline-arrow">→</span><div class="pipeline-step">4 · Ejecutas<small>uv run</small></div></div><div class="table-wrap"><table><thead><tr><th>Archivo</th><th>Qué guarda</th><th>¿Se edita a mano?</th><th>¿Va a Git?</th></tr></thead><tbody><tr><td><code>pyproject.toml</code></td><td>El <strong>plan</strong>: nombre, versión de Python y librerías directas</td><td>Sí, aunque es mejor usar <code>uv add</code> y <code>uv remove</code></td><td>Sí</td></tr><tr><td><code>uv.lock</code></td><td>La <strong>foto exacta</strong>: todas las librerías y sus versiones</td><td>No, uv lo actualiza</td><td>Sí</td></tr><tr><td><code>.python-version</code></td><td>La versión de Python para trabajar</td><td>Sí, o con <code>uv python pin 3.15</code></td><td>Sí</td></tr><tr><td><code>.venv/</code></td><td>El <strong>entorno</strong> de cada computador</td><td>No. Puedes borrarlo y recrearlo con <code>uv sync</code></td><td>No</td></tr></tbody></table></div><div class="tip-box"><strong>Regla simple:</strong> para cambiar librerías, usa <code>uv add</code> o <code>uv remove</code>. Para preparar el entorno, <code>uv sync</code>. Para ejecutar, <code>uv run</code>.</div>
+        </section>
+
+        <section id="uv-poetry" class="section slide">
+            <h2>20. ¿Por qué uv y no Poetry?</h2>
+<p><strong>Poetry también es una buena herramienta:</strong> usa <code>pyproject.toml</code>, guarda las versiones exactas en <code>poetry.lock</code>, administra entornos y permite publicar paquetes. Para este curso, uv tiene estas ventajas:</p><div class="table-wrap"><table><thead><tr><th></th><th>Poetry 2.5</th><th>uv 0.13</th></tr></thead><tbody><tr><td>Para instalarlo</td><td>Necesita Python 3.10 o posterior</td><td>No necesita tener Python instalado</td></tr><tr><td>Instalar versiones de Python</td><td>Sí, pero es una función <strong>experimental</strong></td><td>Sí, con <code>uv python install</code></td></tr><tr><td>Ejecutar otras herramientas sin instalarlas en el proyecto</td><td>No es su función; se suele usar pipx</td><td>Sí, con <code>uvx</code></td></tr><tr><td>Archivo de versiones exactas</td><td><code>poetry.lock</code></td><td><code>uv.lock</code></td></tr><tr><td>Nuevo proyecto en PyCharm 2026.3</td><td>Dentro de <strong>Custom environment</strong></td><td>Opción directa: <strong>uv</strong></td></tr></tbody></table></div><div class="grid-2"><div><div class="card card-primary"><h3>Elige uv si…</h3><p>Empiezas un proyecto o quieres manejar Python, librerías y herramientas con un solo programa.</p></div></div><div><div class="card card-accent"><h3>Sigue con Poetry si…</h3><p>Tu equipo ya lo usa y le funciona, o si dependes de sus plugins. No hace falta cambiar solo por moda.</p></div></div></div><div class="warn-box">Usa <strong>una sola</strong> herramienta por proyecto. <code>uv.lock</code> y <code>poetry.lock</code> no son intercambiables.</div>
+        </section>
+
+        <section id="uv-velocidad" class="section slide">
+            <h2>21. ¿Qué tan rápido es uv?</h2>
+<p>Medimos cuánto tarda cada herramienta en instalar pandas, Matplotlib, scikit-learn y Seaborn, con sus dependencias.</p><div class="grid-2"><div><figure class="figura"><svg viewBox="0 0 520 160" role="img" aria-label="Primera vez: descargar e instalar: pip 19.0 segundos; Poetry 7.7 segundos; uv 9.1 segundos" font-family="Inter, sans-serif" font-size="14"><text x="4" y="20" font-size="16" font-weight="700" fill="#f8fafc">Primera vez: descargar e instalar</text><line x1="75" y1="38" x2="75" y2="148" stroke="#475569"/><g><title>pip: 19,0 s</title><text x="65" y="59" text-anchor="end" font-weight="400" fill="#cbd5e1">pip</text><path d="M75 44h361.0q4 0 4 4v13q0 4 -4 4h-361.0z" fill="#64748b"/><text x="448.0" y="59" font-weight="400" fill="#cbd5e1">19,0 s</text></g><g><title>Poetry: 7,7 s</title><text x="65" y="97" text-anchor="end" font-weight="400" fill="#cbd5e1">Poetry</text><path d="M75 82h143.8q4 0 4 4v13q0 4 -4 4h-143.8z" fill="#64748b"/><text x="230.8" y="97" font-weight="400" fill="#cbd5e1">7,7 s</text></g><g><title>uv: 9,1 s</title><text x="65" y="135" text-anchor="end" font-weight="700" fill="#f8fafc">uv</text><path d="M75 120h171.0q4 0 4 4v13q0 4 -4 4h-171.0z" fill="#38bdf8"/><text x="258.0" y="135" font-weight="700" fill="#f8fafc">9,1 s</text></g></svg></figure></div><div><figure class="figura"><svg viewBox="0 0 520 160" role="img" aria-label="Otra vez: ya descargadas: pip 8.72 segundos; Poetry 1.07 segundos; uv 0.17 segundos" font-family="Inter, sans-serif" font-size="14"><text x="4" y="20" font-size="16" font-weight="700" fill="#f8fafc">Otra vez: ya descargadas</text><line x1="75" y1="38" x2="75" y2="148" stroke="#475569"/><g><title>pip: 8,72 s</title><text x="65" y="59" text-anchor="end" font-weight="400" fill="#cbd5e1">pip</text><path d="M75 44h361.0q4 0 4 4v13q0 4 -4 4h-361.0z" fill="#64748b"/><text x="448.0" y="59" font-weight="400" fill="#cbd5e1">8,72 s</text></g><g><title>Poetry: 1,07 s</title><text x="65" y="97" text-anchor="end" font-weight="400" fill="#cbd5e1">Poetry</text><path d="M75 82h40.8q4 0 4 4v13q0 4 -4 4h-40.8z" fill="#64748b"/><text x="127.8" y="97" font-weight="400" fill="#cbd5e1">1,07 s</text></g><g><title>uv: 0,17 s</title><text x="65" y="135" text-anchor="end" font-weight="700" fill="#f8fafc">uv</text><path d="M75 120h3.1q4 0 4 4v13q0 4 -4 4h-3.1z" fill="#38bdf8"/><text x="90.1" y="135" font-weight="700" fill="#f8fafc">0,17 s</text></g></svg></figure></div></div><div class="key-ideas"><div class="key-idea"><h3>Frente a pip</h3><p>uv tardó menos en las dos pruebas.</p></div><div class="key-idea"><h3>Frente a Poetry, la primera vez</h3><p><strong>No hay un ganador claro:</strong> uv tardó entre 6,3 y 13,9 s; Poetry, entre 6,7 y 8,4 s. La red influye mucho.</p></div><div class="key-idea"><h3>Con lo ya descargado</h3><p>uv fue el más rápido. Se nota al recrear entornos o empezar otros proyectos.</p></div></div><div class="info-box"><strong>Cómo se midió:</strong> mediana de 3 intentos en un Mac con Apple Silicon y Python 3.15.2, con entornos nuevos, versiones ya definidas y las opciones normales de cada herramienta. Los resultados cambian según el computador y la red. Con estas opciones, pip también precompila los archivos de Python; uv y Poetry no, así que la primera importación puede tardar más.</div><p>uv anuncia ser <strong>10 a 100 veces</strong> más rápido que pip, pero depende del caso. En el curso, lo más importante es que <strong>todos tengan las mismas versiones</strong>.</p>
+        </section>
+
+        <section id="primer-proyecto" class="section slide">
+            <h2>22. Creemos el primer proyecto</h2>
+<div class="grid-2"><div><div class="card card-primary"><h3>En PyCharm</h3><ol class="steps"><li>En la pantalla de bienvenida, pulsa <strong>New Project</strong>. Si ya tienes un proyecto abierto, usa <strong>File → New Project</strong>.</li><li>Elige un proyecto de Python y ponle <code>curso_ppcd</code> a la carpeta.</li><li>Selecciona <strong>uv</strong>. Si PyCharm no lo encuentra, indica su ubicación en <strong>Path to uv</strong>.</li><li>En <strong>Python version</strong>, elige <strong>3.15</strong>.</li><li>Marca <strong>Create a main.py welcome script</strong> y pulsa <strong>Create</strong>.</li></ol></div></div><div><div><div class="code-block"><div class="code-header"><span>Estructura del proyecto</span></div>
+<pre><code class="language-plaintext">curso_ppcd/
+├── .venv/            # entorno: no se sube a Git
+├── datos/            # archivos CSV y Excel
+├── notebooks/        # exploración
+├── main.py           # programa principal
+├── pyproject.toml    # librerías que pediste
+└── uv.lock           # versiones exactas</code></pre></div><p>PyCharm y uv crean el entorno y los archivos del proyecto. Las carpetas <code>datos</code> y <code>notebooks</code> las creas tú.</p><div class="info-box"><strong>¿No puedes usar uv?</strong> Elige <strong>Project venv</strong> e instala las librerías con pip.</div></div></div></div><div class="warn-box"><strong>No pongas</strong> a tus archivos nombres de librerías, como <code>pandas.py</code> o <code>random.py</code>. Python podría importar tu archivo en lugar de la librería. Tampoco subas <code>.venv</code> a Git.</div>
+        </section>
+
+        <section id="ejecutar" class="section slide">
+            <h2>23. Escribe y ejecuta tu primer programa</h2>
+<div class="grid-2"><div class="code-block"><div class="code-header"><span>main.py</span><a class="code-download" href="../ejemplos/clase-01/main.py" download aria-label="Descargar main.py con comentarios">Descargar .py</a></div>
+<pre><code class="language-python">import sys
+
+nombre = input("¿Cómo te llamas? ")
+print(f"¡Hola, {nombre}!")
+print(f"Usas Python {sys.version.split()[0]}")</code></pre></div><div class="code-block"><div class="code-header"><span>salida · Python 3.15.2</span></div>
+<pre><code class="language-plaintext">¿Cómo te llamas? Ana
+¡Hola, Ana!
+Usas Python 3.15.2</code></pre></div></div><div class="tip-box">Haz clic derecho en el editor y elige <strong>Run</strong>, o usa el botón ▶ de la parte superior. Cuando el programa pida tu nombre, escríbelo en la ventana <strong>Run</strong> y pulsa Enter.</div>
+        </section>
+
+        <section id="atajos" class="section slide">
+            <h2>24. Atajos útiles de PyCharm</h2>
+<div class="table-wrap"><table><thead><tr><th>Acción</th><th>Windows / Linux</th><th>macOS</th></tr></thead><tbody><tr><td>Ejecutar la configuración seleccionada</td><td><kbd>Shift</kbd> + <kbd>F10</kbd></td><td><kbd>⌃</kbd> <kbd>R</kbd></td></tr><tr><td>Depurar la configuración seleccionada</td><td><kbd>Shift</kbd> + <kbd>F9</kbd></td><td><kbd>⌃</kbd> <kbd>D</kbd></td></tr><tr><td>Ver soluciones sugeridas</td><td><kbd>Alt</kbd> + <kbd>Enter</kbd></td><td><kbd>⌥</kbd> <kbd>Enter</kbd></td></tr><tr><td>Cambiar un nombre en todo el proyecto</td><td><kbd>Shift</kbd> + <kbd>F6</kbd></td><td><kbd>⇧</kbd> <kbd>F6</kbd></td></tr><tr><td>Dar formato al código</td><td><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>L</kbd></td><td><kbd>⌥</kbd> <kbd>⌘</kbd> <kbd>L</kbd></td></tr><tr><td>Buscar en todas partes</td><td><kbd>Shift</kbd> dos veces</td><td><kbd>⇧</kbd> dos veces</td></tr></tbody></table></div><p>Los atajos pueden cambiar según el <em>keymap</em>. Puedes consultarlos en <strong>Settings → Keymap</strong>.</p>
+        </section>
+
+        <section id="depurador" class="section slide">
+            <h2>25. Encuentra un error con el depurador</h2>
+<p>Este programa termina sin mostrar errores, pero el promedio está mal: debería ser <strong>4.0</strong>.</p><div class="grid-2"><div class="code-block"><div class="code-header"><span>promedio.py</span><a class="code-download" href="../ejemplos/clase-01/promedio.py" download aria-label="Descargar promedio.py con comentarios">Descargar .py</a></div>
+<pre><code class="language-python">notas = [3.0, 4.0, 5.0]
+suma = 0
+for nota in notas:
+    suma = nota
+print("Promedio:", suma / len(notas))</code></pre></div><div class="code-block"><div class="code-header"><span>salida · Python 3.15.2</span></div>
+<pre><code class="language-plaintext">Promedio: 1.6666666666666667</code></pre></div></div><div class="grid-2"><div><div class="card card-primary"><h3>Búscalo paso a paso</h3><ol class="steps"><li>Haz clic junto al número de la línea <code>suma = nota</code>. Aparecerá un punto rojo.</li><li>Elige <strong>Debug</strong>.</li><li>Avanza con <strong>Step Over</strong> (<kbd>F8</kbd>).</li><li>Mira cómo cambia <code>suma</code> en cada vuelta.</li></ol></div></div><div><div class="card card-success"><h3>¿Qué descubrimos?</h3><p><code>suma</code> <strong>se reemplaza</strong> en cada vuelta en lugar de acumularse.</p><div class="code-block"><div class="code-header"><span>corrección</span></div>
+<pre><code class="language-python">suma = suma + nota</code></pre></div></div></div></div>
+        </section>
+
+        <section id="librerias" class="section slide">
+            <h2>26. Instalemos las librerías del curso</h2>
+<div class="grid-2"><div><div class="card card-success"><h3>Con uv (recomendado)</h3><ol class="steps"><li>Descarga <a href="../recursos/pyproject.toml" download>pyproject.toml</a> y <a href="../recursos/uv.lock" download>uv.lock</a>.</li><li>En tu proyecto <strong>nuevo</strong>, reemplaza esos dos archivos.</li><li>En la terminal de PyCharm, ejecuta:</li></ol><div class="code-block"><div class="code-header"><span>Terminal de PyCharm</span></div>
+<pre><code class="language-bash">uv sync --locked
+uv run python --version</code></pre></div><p>Todos tendrán las versiones guardadas en <code>uv.lock</code>. Para agregar otra librería, usa <code>uv add nombre</code>.</p></div></div><div><div class="card card-primary"><h3>Con pip (alternativa)</h3><ol class="steps"><li>Descarga <a href="../recursos/requirements.txt" download>requirements.txt</a> y guárdalo en el proyecto.</li><li>Abre la terminal y comprueba que aparezca <code>(.venv)</code>.</li><li>Ejecuta:</li></ol><div class="code-block"><div class="code-header"><span>Terminal de PyCharm</span></div>
+<pre><code class="language-bash">python -m pip install -r requirements.txt</code></pre></div><p>Este archivo solo fija las 12 librerías principales; las demás pueden cambiar de versión.</p></div></div></div><div class="warn-box"><strong>Elige una opción.</strong> Reemplaza los archivos solo en un proyecto nuevo: si ya agregaste librerías, perderías esa lista.</div>
+        </section>
+
+        <section id="lista-librerias" class="section slide">
+            <h2>27. ¿Qué librerías usaremos?</h2>
+<div class="table-wrap"><table><thead><tr><th>Para</th><th>Librerías</th></tr></thead><tbody><tr><td>Datos</td><td><code>numpy</code>, <code>pandas</code>, <code>openpyxl</code></td></tr><tr><td>Gráficas</td><td><code>matplotlib</code>, <code>seaborn</code>, <code>plotly</code></td></tr><tr><td>Modelos</td><td><code>scikit-learn</code>, <code>imbalanced-learn</code>, <code>joblib</code></td></tr><tr><td>Notebooks, tableros y juego</td><td><code>jupyter</code>, <code>streamlit</code>, <code>pygame-ce</code></td></tr></tbody></table></div><div class="warn-box"><strong>Para el juego, instala <code>pygame-ce</code>, no <code>pygame</code>.</strong> La última versión de <code>pygame</code> (2.6.1) no tiene un paquete listo para Python 3.15. El código no cambia: se sigue usando <code>import pygame</code>. No instales las dos en el mismo proyecto.</div>
+        </section>
+
+        <section id="notebooks" class="section slide">
+            <h2>28. Notebooks en PyCharm</h2>
+<div class="grid-2"><div><div class="card card-primary"><h3>Crear y ejecutar</h3><ol class="steps"><li>Haz clic derecho en la carpeta <code>notebooks</code> y elige <strong>New → Jupyter Notebook</strong>.</li><li>Escribe código en una celda.</li><li>Pulsa <kbd>Ctrl</kbd> + <kbd>Enter</kbd> para ejecutarla, o <kbd>Shift</kbd> + <kbd>Enter</kbd> para ejecutarla y pasar a la siguiente.</li></ol><p>PyCharm inicia Jupyter al ejecutar la primera celda.</p></div></div><div><div class="card card-accent"><h3>¿.py o .ipynb?</h3><ul class="feature-list"><li><strong>.ipynb:</strong> explorar datos, graficar y explicar resultados</li><li><strong>.py:</strong> crear programas, funciones, clases y tableros</li><li>En <strong>Jupyter Variables</strong> puedes ver los valores actuales</li><li>Con <strong>Debug Cell</strong> puedes depurar una celda</li></ul></div></div></div><div class="tip-box">Antes de entregar un notebook, <strong>reinicia el kernel y ejecuta todas las celdas en orden</strong>. Así compruebas que funciona desde cero.</div>
+        </section>
+
+        <section id="problemas" class="section slide">
+            <h2>29. Problemas frecuentes</h2>
+<div class="table-wrap"><table><thead><tr><th>Qué aparece</th><th>Posible causa</th><th>Qué hacer</th></tr></thead><tbody><tr><td><code>python</code> no se reconoce</td><td>La terminal no encuentra Python</td><td>Abre una terminal nueva. En Windows, prueba <code>py list</code>; en macOS, usa <code>python3.15</code></td></tr><tr><td><code>uv</code> no se reconoce</td><td>La terminal todavía no encuentra uv</td><td>Cierra y vuelve a abrir la terminal y PyCharm; luego prueba <code>uv --version</code></td></tr><tr><td><code>uv sync --locked</code> falla</td><td><code>pyproject.toml</code> y <code>uv.lock</code> no coinciden</td><td>Descarga de nuevo los dos archivos; si cambiaste las librerías, ejecuta <code>uv lock</code></td></tr><tr><td><code>ModuleNotFoundError</code></td><td>La librería no está en ese <code>.venv</code></td><td>Revisa el intérprete y usa <code>uv add nombre</code>, o pip si elegiste esa opción</td></tr><tr><td>PyCharm usa otra versión</td><td>El proyecto tiene otro intérprete</td><td>Haz clic en el selector de intérprete y luego en <strong>Add Interpreter → Add Local Interpreter</strong></td></tr><tr><td><code>CERTIFICATE_VERIFY_FAILED</code> en macOS</td><td>Faltan los certificados</td><td>Ejecuta <strong>Install Certificates.command</strong></td></tr><tr><td>PowerShell no deja activar <code>.venv</code></td><td>La política de scripts lo impide</td><td>Usa una terminal <strong>Command Prompt</strong> o ejecuta <code>.venv\Scripts\python.exe</code> directamente</td></tr><tr><td>No se puede instalar <code>pygame</code></td><td>No hay un paquete listo para 3.15</td><td>Instala <code>pygame-ce</code></td></tr><tr><td>No se instala Streamlit en Windows ARM</td><td><code>pyarrow</code> no tiene un paquete listo para ese sistema</td><td>Los archivos del curso omiten Streamlit; para hacer el tablero, usa un equipo x64</td></tr><tr><td><code>FileNotFoundError</code></td><td>La ruta no existe en ese computador</td><td>Guarda el archivo en <code>datos/</code> y usa una ruta relativa</td></tr></tbody></table></div>
+        </section>
+
+        <section id="actividad" class="section slide">
+            <h2>30. Actividad: deja listo tu entorno</h2>
+<div class="objectives"><div class="objective"><span class="num">1</span><span>Comprueba que tienes Python 3.15</span></div><div class="objective"><span class="num">2</span><span>Instala uv y crea el proyecto <code>curso_ppcd</code></span></div><div class="objective"><span class="num">3</span><span>Ejecuta <code>main.py</code></span></div><div class="objective"><span class="num">4</span><span>Encuentra el error de <code>promedio.py</code> con el depurador</span></div><div class="objective"><span class="num">5</span><span>Instala las librerías con <code>uv sync --locked</code></span></div><div class="objective"><span class="num">6</span><span>Ejecuta <code>uv run verificar.py</code></span></div></div><div class="grid-2"><div class="code-block"><div class="code-header"><span>verificar.py</span><a class="code-download" href="../ejemplos/clase-01/verificar.py" download aria-label="Descargar verificar.py con comentarios">Descargar .py</a></div>
+<pre><code class="language-python">import sys
+import numpy as np
+import pandas as pd
+import sklearn
+
+print("Python      ", sys.version.split()[0])
+print("NumPy       ", np.__version__)
+print("pandas      ", pd.__version__)
+print("scikit-learn", sklearn.__version__)
+if sys.version_info[:2] == (3, 15):
+    print("¡Todo listo!")
+else:
+    print("Revisa el intérprete")</code></pre></div><div class="code-block"><div class="code-header"><span>salida · Python 3.15.2</span></div>
+<pre><code class="language-plaintext">Python       3.15.2
+NumPy        2.5.5
+pandas       3.1.2
+scikit-learn 1.9.1
+¡Todo listo!</code></pre></div></div>
+        </section>
+
+        <section id="fuentes" class="section slide">
+            <h2>31. Fuentes oficiales</h2>
+<ul class="feature-list"><li><a href="https://www.python.org/downloads/release/python-3152/" target="_blank" rel="noopener">Python 3.15.2</a></li><li><a href="https://docs.python.org/3.15/using/windows.html" target="_blank" rel="noopener">Python en Windows</a></li><li><a href="https://docs.python.org/3.15/using/mac.html" target="_blank" rel="noopener">Python en macOS</a></li><li><a href="https://www.jetbrains.com/help/pycharm/2026.3/installation-guide.html" target="_blank" rel="noopener">instalar PyCharm</a></li><li><a href="https://www.jetbrains.com/help/pycharm/2026.3/unified-pycharm.html" target="_blank" rel="noopener">PyCharm unificado</a></li><li><a href="https://www.jetbrains.com/help/pycharm/2026.3/creating-empty-project.html" target="_blank" rel="noopener">crear un proyecto</a></li><li><a href="https://www.jetbrains.com/help/pycharm/2026.3/installing-uninstalling-and-upgrading-packages.html" target="_blank" rel="noopener">instalar paquetes</a></li><li><a href="https://www.jetbrains.com/help/pycharm/2026.3/uv.html" target="_blank" rel="noopener">uv en PyCharm</a></li><li><a href="https://docs.astral.sh/uv/" target="_blank" rel="noopener">uv</a></li><li><a href="https://docs.astral.sh/uv/guides/migration/pip-to-project/" target="_blank" rel="noopener">de pip a uv</a></li><li><a href="https://python-poetry.org/docs/" target="_blank" rel="noopener">Poetry</a></li><li><a href="https://python-poetry.org/docs/cli/" target="_blank" rel="noopener">comandos de Poetry</a></li><li><a href="https://sebastianzapatar.github.io/mcp2026/" target="_blank" rel="noopener">MCP, uv y pipx: material de clase</a></li></ul><p>Versiones revisadas el 1 de diciembre de 2026.</p>
+        </section>
+
+        <nav class="class-footer-nav" data-course-footer aria-label="Navegación entre clases"></nav>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+    <script src="../assets/course.js"></script>
+    <script src="../assets/presentation.js"></script>
+</body>
+</html>

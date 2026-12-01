@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clase 6: Programación orientada a objetos | Programación para la Ciencia de Datos</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/atom-one-dark.min.css">
+    <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body data-week="6">
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    <aside class="sidebar">
+        <div class="logo">
+            <a href="../index.html">
+                <p class="brand"><span class="brand-logo" data-logo="56"></span><span class="brand-name">PPCD</span></p>
+                <p class="logo-subtitle">Programación para la Ciencia de Datos · <span data-semestre></span></p>
+            </a>
+        </div>
+        <a href="../index.html" class="back-link"><span data-icon="home"></span>Portal del Curso</a>
+        <button type="button" class="present-btn" id="toggle-slides-btn" aria-pressed="false">
+            <span data-icon="presentation"></span>Modo Presentación <kbd>P</kbd>
+        </button>
+
+        <nav>
+            <div class="nav-group-title">Contenido de la Clase</div>
+            <ul>
+                <li><a href="#portada" class="active">Portada</a></li>
+                <li><a href="#conceptos">1. Conceptos</a></li>
+                <li><a href="#clase">2. Clase Carro</a></li>
+                <li><a href="#herencia">3. Herencia</a></li>
+                <li><a href="#cuenta">4. Cuenta bancaria</a></li>
+                <li><a href="#actividad">5. Actividad</a></li>
+            </ul>
+            <div data-course-nav></div>
+        </nav>
+
+        <div class="sidebar-footer">Python 3.15 · PyCharm 2026.3</div>
+    </aside>
+
+    <main class="content" id="contenido">
+
+        <header id="portada" class="hero slide">
+            <div class="hero-badge">Clase 06 · POO</div>
+            <h1>Pensar en <span class="gradient-text">objetos</span></h1>
+            <p>Representaremos elementos del mundo real con clases que reúnen sus datos y sus acciones.</p>
+            <div class="hero-meta"><span class="meta-pill"><span data-icon="target"></span>Diseñar clases</span><span class="meta-pill"><span data-icon="code"></span>Constructor y métodos</span><span class="meta-pill"><span data-icon="wrench"></span>Herencia</span></div>
+            <button type="button" class="hero-present" data-start-slides><span data-icon="presentation"></span>Iniciar presentación</button>
+        </header>
+
+        <section id="conceptos" class="section slide">
+            <h2>1. Conceptos básicos</h2>
+<div class="table-wrap"><table><thead><tr><th>Concepto</th><th>Qué es</th><th>Ejemplo</th></tr></thead><tbody><tr><td>Clase</td><td>El molde</td><td><code>Carro</code></td></tr><tr><td>Objeto</td><td>Algo creado con ese molde</td><td><code>automovil</code></td></tr><tr><td>Atributo</td><td>Un dato del objeto</td><td><code>automovil.color</code></td></tr><tr><td>Método</td><td>Una acción del objeto</td><td><code>automovil.encender()</code></td></tr><tr><td>Constructor</td><td>Da los valores iniciales</td><td><code>__init__</code></td></tr><tr><td><code>self</code></td><td>El objeto que se está usando</td><td><code>self.color</code></td></tr></tbody></table></div><div class="analogy-box"><strong>Abstracción:</strong> elegir solo las características que necesitamos. Un taller puede necesitar el kilometraje; un parqueadero, quizás solo la placa.</div>
+        </section>
+
+        <section id="clase" class="section slide">
+            <h2>2. Nuestra primera clase</h2>
+<div class="grid-2"><div class="code-block"><div class="code-header"><span>carro.py</span><a class="code-download" href="../ejemplos/clase-06/carro.py" download aria-label="Descargar carro.py con comentarios">Descargar .py</a></div>
+<pre><code class="language-python">class Carro:
+    """Representa un carro."""
+
+    def __init__(self, marca, color, placa):
+        self.marca = marca
+        self.color = color
+        self.placa = placa
+
+    def encender(self):
+        print(f"{self.marca} {self.color}: encendido")
+
+    def mover(self, metros):
+        print(f"{self.placa} se movió {metros} metros")
+
+automovil = Carro(marca="Renault", color="verde", placa="ABC123")
+camion = Carro("Kenworth", "rojo", "XYZ789")
+
+automovil.encender()
+camion.mover(150)
+print(automovil.color)</code></pre></div><div class="code-block"><div class="code-header"><span>salida · Python 3.15.2</span></div>
+<pre><code class="language-plaintext">Renault verde: encendido
+XYZ789 se movió 150 metros
+verde</code></pre></div></div>
+        </section>
+
+        <section id="herencia" class="section slide">
+            <h2>3. Herencia</h2>
+<p>Una <strong>subclase</strong> hereda de una <strong>superclase</strong> y puede agregar lo suyo. <code>super().__init__()</code> usa el constructor de la superclase.</p><div class="grid-2"><div><div class="code-block"><div class="code-header"><span>herencia.py · superclase</span><a class="code-download" href="../ejemplos/clase-06/herencia.py" download aria-label="Descargar herencia.py con comentarios">Descargar .py</a></div>
+<pre><code class="language-python">class Animal:
+    def __init__(self, patas, tamaño):
+        self.patas = patas
+        self.tamaño = tamaño
+
+    def nacer(self):
+        print("El animal ha nacido")</code></pre></div></div><div><div class="code-block"><div class="code-header"><span>herencia.py · subclase y uso</span></div>
+<pre><code class="language-python">class Mamifero(Animal):
+    def __init__(self, patas, tamaño, edad):
+        super().__init__(patas, tamaño)
+        self.edad = edad
+
+    def lactar(self):
+        return self.edad &lt; 5
+
+lola = Mamifero(patas=4, tamaño=125, edad=12)
+lola.nacer()          # método heredado
+print(lola.lactar())  # método propio
+print(isinstance(lola, Animal))</code></pre></div></div></div><div class="code-block"><div class="code-header"><span>salida · Python 3.15.2</span></div>
+<pre><code class="language-plaintext">El animal ha nacido
+False
+True</code></pre></div>
+        </section>
+
+        <section id="cuenta" class="section slide">
+            <h2>4. Caso: cuenta bancaria</h2>
+<div class="grid-2"><div><div class="code-block"><div class="code-header"><span>cuenta_bancaria.py</span><a class="code-download" href="../ejemplos/clase-06/cuenta_bancaria.py" download aria-label="Descargar cuenta_bancaria.py con comentarios">Descargar .py</a></div>
+<pre><code class="language-python">class Persona:
+    def __init__(self, nombres, apellidos):
+        self.nombres = nombres
+        self.apellidos = apellidos
+
+class Cliente(Persona):
+    def __init__(self, nombres, apellidos, numero_cuenta, balance=0):
+        super().__init__(nombres, apellidos)
+        self.numero_cuenta = numero_cuenta
+        self.balance = balance
+
+    def __str__(self):
+        return f"{self.nombres} {self.apellidos}: ${self.balance}"</code></pre></div></div><div><div class="code-block"><div class="code-header"><span>cuenta_bancaria.py · continúa la clase Cliente</span></div>
+<pre><code class="language-python">    def depositar(self, monto):
+        self.balance += monto
+
+    def retirar(self, monto):
+        if self.balance &gt;= monto:
+            self.balance -= monto
+        else:
+            print("Fondos insuficientes")
+
+cliente = Cliente("Ana", "Vélez", "001")
+cliente.depositar(50000)
+cliente.retirar(80000)
+cliente.retirar(20000)
+print(cliente)</code></pre></div></div></div><div class="code-block"><div class="code-header"><span>salida · Python 3.15.2</span></div>
+<pre><code class="language-plaintext">Fondos insuficientes
+Ana Vélez: $30000</code></pre></div>
+        </section>
+
+        <section id="actividad" class="section slide">
+            <h2>5. Actividad: mejora la cuenta</h2>
+<div class="objectives"><div class="objective"><span class="num">1</span><span>No permitas depósitos ni retiros menores o iguales a 0</span></div><div class="objective"><span class="num">2</span><span>Agrega una lista con los movimientos</span></div><div class="objective"><span class="num">3</span><span>Crea <code>CuentaAhorros</code> con un método que calcule intereses</span></div><div class="objective"><span class="num">4</span><span>Crea un menú para depositar (D), retirar (R) o salir (S)</span></div><div class="objective"><span class="num">5</span><span>Usa <code>float(input())</code> para pedir los montos</span></div></div><div class="tip-box">Empieza por los métodos y pruébalos. Cuando funcionen, agrega el menú.</div>
+        </section>
+
+        <nav class="class-footer-nav" data-course-footer aria-label="Navegación entre clases"></nav>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+    <script src="../assets/course.js"></script>
+    <script src="../assets/presentation.js"></script>
+</body>
+</html>

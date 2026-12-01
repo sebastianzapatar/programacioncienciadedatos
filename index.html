@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal del curso | Programación para la Ciencia de Datos</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/atom-one-dark.min.css">
+    <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    <aside class="sidebar">
+        <div class="logo">
+            <a href="index.html">
+                <p class="brand"><span class="brand-logo" data-logo="56"></span><span class="brand-name">PPCD</span></p>
+                <p class="logo-subtitle">Programación para la Ciencia de Datos · <span data-semestre></span></p>
+            </a>
+        </div>
+        
+        <button type="button" class="present-btn" id="toggle-slides-btn" aria-pressed="false">
+            <span data-icon="presentation"></span>Modo Presentación <kbd>P</kbd>
+        </button>
+
+        <nav>
+            <div class="nav-group-title">Resumen del Curso</div>
+            <ul>
+                <li><a href="#portada" class="active">Portada</a></li>
+                <li><a href="#objetivo">1. Objetivo</a></li>
+                <li><a href="#clases">2. Clases</a></li>
+                <li><a href="#evaluacion">3. Evaluación</a></li>
+                <li><a href="#ejemplos">4. Ejemplos</a></li>
+                <li><a href="#herramientas">5. Antes de empezar</a></li>
+            </ul>
+            <div data-course-nav></div>
+        </nav>
+
+        <div class="sidebar-footer">Python 3.15 · PyCharm 2026.3</div>
+    </aside>
+
+    <main class="content" id="contenido">
+
+        <header id="portada" class="hero slide">
+            <div class="hero-badge"><span data-icon="zap"></span>Curso <span data-semestre></span> · Python 3.15</div>
+            <h1>Programación para la <span class="gradient-text">Ciencia de Datos</span></h1>
+            <p>Presentaciones y guías del curso. Empezamos por instalar Python y PyCharm, seguimos con los fundamentos de programación y terminamos con un proyecto de ciencia de datos.</p>
+            <div class="hero-meta"><span class="meta-pill"><span data-icon="code"></span>Python 3.15.2</span><span class="meta-pill"><span data-icon="wrench"></span>PyCharm 2026.3</span><span class="meta-pill"><span data-icon="layers"></span>10 clases</span><span class="meta-pill"><span data-icon="presentation"></span>Pulsa <code>P</code> para proyectar</span></div>
+            <button type="button" class="hero-present" data-start-slides><span data-icon="presentation"></span>Iniciar presentación</button>
+        </header>
+
+        <section id="objetivo" class="section slide">
+            <h2>1. Objetivo de la asignatura</h2>
+<p>Desarrollar habilidades y competencias en el lenguaje de programación <strong>Python</strong> para la solución de problemas orientados al <strong>análisis matemático</strong> y la <strong>ciencia de datos</strong>.</p><div class="pipeline"><div class="pipeline-step">Entorno<small>Python y PyCharm</small></div><span class="pipeline-arrow">→</span><div class="pipeline-step">Algoritmos<small>pensar la solución</small></div><span class="pipeline-arrow">→</span><div class="pipeline-step">Python<small>datos y objetos</small></div><span class="pipeline-arrow">→</span><div class="pipeline-step">Librerías<small>pandas y gráficas</small></div><span class="pipeline-arrow">→</span><div class="pipeline-step">Proyecto<small>del dato al modelo</small></div></div><div class="grid-2"><div><div class="card card-accent"><h3>Bloque I · Programación (clases 0 a 6)</h3><ul class="feature-list"><li>Instalación del entorno</li><li>Algoritmos, variables, decisiones y ciclos</li><li>Arreglos y funciones</li><li>Programación orientada a objetos</li></ul></div></div><div><div class="card card-primary"><h3>Bloque II · Ciencia de datos (clases 7 a 9)</h3><ul class="feature-list"><li>NumPy y pandas</li><li>Matplotlib, Seaborn y Plotly</li><li>Metodología ASUM y modelos</li><li>Estructura de un proyecto y tableros</li></ul></div></div></div>
+        </section>
+
+        <section id="clases" class="section slide">
+            <h2>2. Clases del curso</h2>
+<div class="module-grid" data-course-roadmap></div>
+        </section>
+
+        <section id="evaluacion" class="section slide">
+            <h2>3. Evaluación</h2>
+<div class="table-wrap"><table><thead><tr><th>Actividad</th><th>Porcentaje</th></tr></thead><tbody><tr><td>Dos quices</td><td>20 % (10 % cada uno)</td></tr><tr><td>Taller</td><td>10 %</td></tr><tr><td>Trabajo para todo el semestre</td><td>20 %</td></tr><tr><td>Parcial</td><td>20 %</td></tr><tr><td>Final</td><td>30 %</td></tr><tr><td><strong>Total</strong></td><td><strong>100 %</strong></td></tr></tbody></table></div>
+        </section>
+
+        <section id="ejemplos" class="section slide">
+            <h2>4. Ejemplos para descargar</h2>
+<p>Aquí están los <strong>56 ejemplos en Python</strong> de las clases. Cada archivo tiene comentarios que explican el código, el resultado esperado y un reto.</p><div class="grid-2"><div><div class="card card-success"><h3>Todo en un archivo</h3><p>Incluye los ejemplos, los datos, la lista de librerías y una guía para empezar.</p><a class="boton-grande" href="ejemplos/ejemplos-ppcd.zip" download>Descargar todo (.zip)</a></div></div><div><div class="card card-primary"><h3>Uno por uno</h3><p>En cada clase, pulsa <strong>Descargar .py</strong> sobre el código. También puedes buscarlo en la <a href="ejemplos.html">lista de ejemplos</a>.</p></div></div></div>
+        </section>
+
+        <section id="herramientas" class="section slide">
+            <h2>5. Antes de empezar</h2>
+<div class="grid-2"><div><div class="card card-primary"><h3>Qué necesitas</h3><ul class="feature-list"><li>Python <strong>3.15.2</strong></li><li>PyCharm <strong>2026.3</strong> (las funciones básicas son gratuitas)</li><li><strong>uv</strong> para administrar el proyecto y sus librerías</li><li>8 GB de RAM y 10 GB libres en disco</li></ul></div></div><div><div class="card card-success"><h3>Dónde empezar</h3><p>Sigue la <a href="clases/clase-01-entorno.html">Clase 1: Python y PyCharm</a>. Al final tendrás un proyecto funcionando con las librerías del curso.</p></div></div></div><div class="tip-box"><strong>Para proyectar:</strong> pulsa <code>P</code> en cualquier clase. Avanza con <code>→</code>, retrocede con <code>←</code> y sal con <code>Esc</code>.</div><div class="info-box"><p style="margin:0"><strong>Material abierto:</strong> © 2026 Sebastian Zapata. Puedes usar, modificar y compartir el contenido propio con licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="license noopener">CC BY 4.0</a> y el código con licencia <a href="LICENSE-CODE">MIT</a>. Los datos de la aerolínea y otros <a href="LICENCIAS-TERCEROS.md">materiales de terceros</a> tienen sus propias condiciones.</p></div>
+        </section>
+
+        
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+    <script src="assets/course.js"></script>
+    <script src="assets/presentation.js"></script>
+</body>
+</html>

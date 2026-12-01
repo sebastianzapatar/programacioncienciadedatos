@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clase 2: Algoritmos | Programación para la Ciencia de Datos</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/atom-one-dark.min.css">
+    <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body data-week="2">
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    <aside class="sidebar">
+        <div class="logo">
+            <a href="../index.html">
+                <p class="brand"><span class="brand-logo" data-logo="56"></span><span class="brand-name">PPCD</span></p>
+                <p class="logo-subtitle">Programación para la Ciencia de Datos · <span data-semestre></span></p>
+            </a>
+        </div>
+        <a href="../index.html" class="back-link"><span data-icon="home"></span>Portal del Curso</a>
+        <button type="button" class="present-btn" id="toggle-slides-btn" aria-pressed="false">
+            <span data-icon="presentation"></span>Modo Presentación <kbd>P</kbd>
+        </button>
+
+        <nav>
+            <div class="nav-group-title">Contenido de la Clase</div>
+            <ul>
+                <li><a href="#portada" class="active">Portada</a></li>
+                <li><a href="#que-es">1. ¿Qué es un algoritmo?</a></li>
+                <li><a href="#propiedades">2. Propiedades</a></li>
+                <li><a href="#pseudocodigo">3. Pseudocódigo</a></li>
+                <li><a href="#diagramas">4. Diagramas</a></li>
+                <li><a href="#simbolos">5. Símbolos</a></li>
+                <li><a href="#rectangulo">6. Área de un rectángulo</a></li>
+                <li><a href="#par">7. Par o impar</a></li>
+                <li><a href="#mayor">8. El mayor de tres números</a></li>
+                <li><a href="#suma">9. Suma de 1 a n</a></li>
+                <li><a href="#factorial">10. Factorial</a></li>
+                <li><a href="#notas">11. Promedio y aprobados</a></li>
+                <li><a href="#digitos">12. Suma de los dígitos</a></li>
+                <li><a href="#validar">13. Validar una entrada</a></li>
+                <li><a href="#fibonacci">14. Secuencia de Fibonacci</a></li>
+            </ul>
+            <div data-course-nav></div>
+        </nav>
+
+        <div class="sidebar-footer">Python 3.15 · PyCharm 2026.3</div>
+    </aside>
+
+    <main class="content" id="contenido">
+
+        <header id="portada" class="hero slide">
+            <div class="hero-badge">Clase 02 · Fundamentos de algoritmia</div>
+            <h1>Del problema al <span class="gradient-text">algoritmo</span></h1>
+            <p>Primero planteamos la solución paso a paso. Después la escribimos en Python.</p>
+            <div class="hero-meta"><span class="meta-pill"><span data-icon="target"></span>Representar algoritmos</span><span class="meta-pill"><span data-icon="code"></span>9 ejemplos en Python</span><span class="meta-pill"><span data-icon="wrench"></span>Pseudocódigo y diagramas</span></div>
+            <button type="button" class="hero-present" data-start-slides><span data-icon="presentation"></span>Iniciar presentación</button>
+        </header>
+
+        <section id="que-es" class="section slide">
+            <h2>1. ¿Qué es un algoritmo?</h2>
+<div class="info-box">Es un conjunto <strong>finito y ordenado</strong> de pasos precisos y sin ambigüedades que transforma unas entradas en salidas para resolver un problema.</div><div class="pipeline"><div class="pipeline-step">Entrada<small>datos del problema</small></div><span class="pipeline-arrow">→</span><div class="pipeline-step">Algoritmo<small>pasos finitos y precisos</small></div><span class="pipeline-arrow">→</span><div class="pipeline-step">Salida<small>solución</small></div></div>
+        </section>
+
+        <section id="propiedades" class="section slide">
+            <h2>2. Propiedades de un algoritmo según Donald Knuth</h2>
+<div class="key-ideas"><div class="key-idea"><h3>Finitud</h3><p>Termina después de un número finito de pasos.</p></div><div class="key-idea"><h3>Precisión</h3><p>Cada paso está definido sin ambigüedades.</p></div><div class="key-idea"><h3>Entrada</h3><p>Recibe cero o más datos.</p></div><div class="key-idea"><h3>Salida</h3><p>Produce uno o más resultados.</p></div><div class="key-idea"><h3>Efectividad</h3><p>Sus operaciones son básicas y se pueden realizar.</p></div></div>
+        </section>
+
+        <section id="pseudocodigo" class="section slide">
+            <h2>3. Pseudocódigo</h2>
+<div class="grid-2"><div><div class="card card-primary"><h3>Reglas</h3><ul class="feature-list"><li>Palabras clave en MAYÚSCULAS</li><li>Una instrucción por línea</li><li><code>←</code> asigna un valor</li><li>La sangría muestra qué va dentro de cada bloque</li><li>Cada estructura se cierra: <code>SI…FINSI</code></li><li>Lo lee una persona; no se ejecuta</li></ul></div></div><div><div class="code-block"><div class="code-header"><span>estructura</span></div>
+<pre><code class="language-plaintext">ALGORITMO nombre
+INICIO
+  LEER datos
+  SI condición ENTONCES
+    instrucciones
+  SINO
+    instrucciones
+  FINSI
+  MIENTRAS condición HACER
+    instrucciones
+  FINMIENTRAS
+  ESCRIBIR resultados
+FIN</code></pre></div></div></div>
+        </section>
+
+        <section id="diagramas" class="section slide">
+            <h2>4. El mismo algoritmo en dos diagramas</h2>
+<div class="grid-2"><div><figure class="figura"><svg viewBox="0 0 420 330" role="img" aria-label="Diagrama de flujo: leer n, preguntar si n módulo 2 es 0 y escribir par o impar" font-family="Inter, sans-serif" font-size="14" fill="#f8fafc" text-anchor="middle">
+<defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker></defs>
+<g fill="none" stroke="#94a3b8" stroke-width="1.5"><path marker-end="url(#fl)" d="M210 42V62"/><path marker-end="url(#fl)" d="M210 98V118"/><path marker-end="url(#fl)" d="M130 163H85V216"/><path marker-end="url(#fl)" d="M290 163H335V216"/><path d="M85 252V276H335V252"/><path marker-end="url(#fl)" d="M210 276V290"/></g>
+<g fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"><rect x="160" y="10" width="100" height="32" rx="16"/><path d="M150 62H290L275 98H135z"/><path d="M210 118L290 163L210 208L130 163z" stroke="#f472b6"/><path d="M25 216H160L145 252H10z"/><path d="M275 216H410L395 252H260z"/><rect x="160" y="290" width="100" height="32" rx="16"/></g>
+<text x="210" y="31">Inicio</text><text x="212" y="85">LEER n</text><text x="210" y="168" font-size="13">¿n MOD 2 = 0?</text><text x="104" y="155" fill="#cbd5e1">Sí</text><text x="316" y="155" fill="#cbd5e1">No</text><text x="85" y="239">«es par»</text><text x="335" y="239">«es impar»</text><text x="210" y="311">Fin</text></svg><figcaption>Diagrama de flujo</figcaption></figure></div><div><figure class="figura"><svg viewBox="0 0 420 220" role="img" aria-label="Diagrama Nassi-Shneiderman: leer n y elegir entre par e impar" font-family="Inter, sans-serif" font-size="14" fill="#f8fafc" text-anchor="middle">
+<g fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"><rect x="10" y="10" width="400" height="45"/><rect x="10" y="55" width="400" height="85" stroke="#f472b6"/><path d="M10 55L210 140L410 55" fill="none" stroke="#f472b6"/><rect x="10" y="140" width="200" height="60"/><rect x="210" y="140" width="200" height="60"/></g>
+<text x="210" y="38">LEER n</text><text x="210" y="82">¿n MOD 2 = 0?</text><text x="45" y="128" fill="#cbd5e1">Sí</text><text x="375" y="128" fill="#cbd5e1">No</text><text x="110" y="175">«es par»</text><text x="310" y="175">«es impar»</text></svg><figcaption>Diagrama Nassi-Shneiderman</figcaption></figure></div></div><p>El diagrama de flujo usa flechas. El Nassi-Shneiderman usa bloques anidados. Si no puedes dibujarlo, el diseño no es estructurado.</p>
+        </section>
+
+        <section id="simbolos" class="section slide">
+            <h2>5. Símbolos del diagrama de flujo</h2>
+<div class="table-wrap"><table><thead><tr><th>Elemento</th><th>Forma</th><th>Para qué sirve</th></tr></thead><tbody><tr><td>Terminador</td><td>Óvalo</td><td>Marcar inicio y fin; solo hay un inicio</td></tr><tr><td>Entrada / salida</td><td>Paralelogramo</td><td>Leer datos o mostrar resultados</td></tr><tr><td>Proceso</td><td>Rectángulo</td><td>Calcular o asignar</td></tr><tr><td>Decisión</td><td>Rombo</td><td>Hacer una pregunta con salidas Sí y No</td></tr><tr><td>Línea de flujo</td><td>Flecha</td><td>Mostrar el orden</td></tr><tr><td>Conector</td><td>Círculo</td><td>Unir partes del diagrama</td></tr></tbody></table></div>
+        </section>
+
+        <section id="rectangulo" class="section slide">
+            <h2>6. Ejemplo: área de un rectángulo</h2>
+<div class="grid-2"><div><div class="code-block"><div class="code-header"><span>pseudocódigo</span></div>
+<pre><code class="language-plaintext">ALGORITMO AreaRectangulo
+INICIO
+  LEER base, altura
+  area ← base × altura
+  ESCRIBIR «El área es:», area
+FIN</code></pre></div></div><div><div class="code-block"><div class="code-header"><span>Python</span><a class="code-download" href="../ejemplos/clase-02/area_rectangulo.py" download aria-label="Descargar area_rectangulo.py con comentarios">Descargar .py</a></div>
+<pre><code class="language-python">base = float(input("Base: "))
+altura = float(input("Altura: "))
+area = base * altura
+print("El área es:", area)</code></pre></div><div class="code-block"><div class="code-header"><span>salida · Python 3.15.2</span></div>
+<pre><code class="language-plaintext">Base: 5
+Altura: 3
+El área es: 15.0</code></pre></div></div></div>
+        </section>
+
+        <section id="par" class="section slide">
+            <h2>7. Ejemplo: par o impar</h2>
+<div class="grid-2"><div><div class="code-block"><div class="code-header"><span>pseudocódigo</span></div>
+<pre><code class="language-plaintext">ALGORITMO ParOImpar
+INICIO
+  LEER n
+  SI n MOD 2 = 0 ENTONCES
+    ESCRIBIR «n es par»
+  SINO
+    ESCRIBIR «n es impar»
+  FINSI
+FIN</code></pre></div></div><div><div class="code-block"><div class="code-header"><span>Python</span><a class="code-download" href="../ejemplos/clase-02/par_impar.py" download aria-label="Descargar par_impar.py con comentarios">Descargar .py</a></div>
+<pre><code class="language-python">n = int(input("Número: "))
+if n % 2 == 0:
+    print(n, "es par")
+else:
+    print(n, "es impar")</code></pre></div><div class="code-block"><div class="code-header"><span>salida · Python 3.15.2</span></div>
+<pre><code class="language-plaintext">Número: 7
+7 es impar</code></pre></div></div></div>
+        </section>
+
+        <section id="mayor" class="section slide">
+            <h2>8. Ejemplo: el mayor de tres números</h2>
+<div class="grid-2"><div><div class="code-block"><div class="code-header"><span>pseudocódigo</span></div>
+<pre><code class="language-plaintext">ALGORITMO MayorDeTres
+INICIO
+  LEER a, b, c
+  mayor ← a
+  SI b &gt; mayor ENTONCES
+    mayor ← b
+  FINSI
+  SI c &gt; mayor ENTONCES
+    mayor ← c
+  FINSI
+  ESCRIBIR «El mayor es:», mayor
+FIN</code></pre></div></div><div><div class="code-block"><div class="code-header"><span>Python</span><a class="code-download" href="../ejemplos/clase-02/mayor_de_tres.py" download aria-label="Descargar mayor_de_tres.py con comentarios">Descargar .py</a></div>
+<pre><code class="language-python">a, b, c = 8, 15, 11
+mayor = a
+if b &gt; mayor:
+    mayor = b
+if c &gt; mayor:
+    mayor = c
+print("El mayor es:", mayor)</code></pre></div><div class="code-block"><div class="code-header"><span>salida · Python 3.15.2</span></div>
+<pre><code class="language-plaintext">El mayor es: 15</code></pre></div></div></div>
+        </section>
+
+        <section id="suma" class="section slide">
+            <h2>9. Ejemplo: suma de 1 a n</h2>
+<div class="grid-2"><div><div class="code-block"><div class="code-header"><span>pseudocódigo</span></div>
+<pre><code class="language-plaintext">ALGORITMO SumaHastaN
+INICIO
+  LEER n
+  suma ← 0
+  i ← 1
+  MIENTRAS i ≤ n HACER
+    suma ← suma + i
+    i ← i + 1
+  FINMIENTRAS
+  ESCRIBIR «La suma es:», suma
+FIN</code></pre></div></div><div><div class="code-block"><div class="code-header"><span>Python</span><a class="code-download" href="../ejemplos/clase-02/suma_hasta_n.py" download aria-label="Descargar suma_hasta_n.py con comentarios">Descargar .py</a></div>
+<pre><code class="language-python">n = int(input("n: "))
+suma = 0
+i = 1
+while i &lt;= n:
+    suma = suma + i
+    i = i + 1
+print("La suma es:", suma)</code></pre></div><div class="code-block"><div class="code-header"><span>salida · Python 3.15.2</span></div>
+<pre><code class="language-plaintext">n: 10
+La suma es: 55</code></pre></div></div></div>
+        </section>
+
+        <section id="factorial" class="section slide">
+            <h2>10. Ejemplo: factorial</h2>
+<div class="grid-2"><div><div class="code-block"><div class="code-header"><span>pseudocódigo</span></div>
+<pre><code class="language-plaintext">ALGORITMO Factorial
+INICIO
+  LEER n
+  fact ← 1
+  PARA i ← 1 HASTA n HACER
+    fact ← fact × i
+  FINPARA
+  ESCRIBIR n, «! =», fact
+FIN</code></pre></div></div><div><div class="code-block"><div class="code-header"><span>Python</span><a class="code-download" href="../ejemplos/clase-02/factorial.py" download aria-label="Descargar factorial.py con comentarios">Descargar .py</a></div>
+<pre><code class="language-python">n = int(input("n: "))
+fact = 1
+for i in range(1, n + 1):
+    fact = fact * i
+print(f"{n}! = {fact}")</code></pre></div><div class="code-block"><div class="code-header"><span>salida · Python 3.15.2</span></div>
+<pre><code class="language-plaintext">n: 5
+5! = 120</code></pre></div></div></div>
+        </section>
+
+        <section id="notas" class="section slide">
+            <h2>11. Ejemplo: promedio y aprobados</h2>
+<div class="grid-2"><div><div class="code-block"><div class="code-header"><span>pseudocódigo</span></div>
+<pre><code class="language-plaintext">ALGORITMO PromedioNotas
+INICIO
+  LEER n
+  suma ← 0
+  aprob ← 0
+  PARA i ← 1 HASTA n HACER
+    LEER nota
+    suma ← suma + nota
+    SI nota ≥ 3.0 ENTONCES
+      aprob ← aprob + 1
+    FINSI
+  FINPARA
+  ESCRIBIR «Promedio:», suma / n
+  ESCRIBIR «Aprobados:», aprob
+FIN</code></pre></div></div><div><div class="code-block"><div class="code-header"><span>Python</span><a class="code-download" href="../ejemplos/clase-02/promedio_notas.py" download aria-label="Descargar promedio_notas.py con comentarios">Descargar .py</a></div>
+<pre><code class="language-python">n = int(input("Cantidad: "))   # debe ser mayor que 0
+suma = 0
+aprob = 0
+for i in range(n):
+    nota = float(input("Nota: "))
+    suma = suma + nota
+    if nota &gt;= 3.0:
+        aprob = aprob + 1
+print("Promedio:", suma / n)
+print("Aprobados:", aprob)</code></pre></div><div class="code-block"><div class="code-header"><span>salida · Python 3.15.2</span></div>
+<pre><code class="language-plaintext">Cantidad: 3
+Nota: 4.0
+Nota: 2.5
+Nota: 4.0
+Promedio: 3.5
+Aprobados: 2</code></pre></div></div></div>
+        </section>
+
+        <section id="digitos" class="section slide">
+            <h2>12. Ejemplo: suma de los dígitos</h2>
+<div class="grid-2"><div><div class="code-block"><div class="code-header"><span>pseudocódigo</span></div>
+<pre><code class="language-plaintext">ALGORITMO SumaDigitos
+INICIO
+  LEER n
+  suma ← 0
+  MIENTRAS n &gt; 0 HACER
+    digito ← n MOD 10
+    suma ← suma + digito
+    n ← n DIV 10
+  FINMIENTRAS
+  ESCRIBIR «La suma es:», suma
+FIN</code></pre></div></div><div><div class="code-block"><div class="code-header"><span>Python</span><a class="code-download" href="../ejemplos/clase-02/suma_digitos.py" download aria-label="Descargar suma_digitos.py con comentarios">Descargar .py</a></div>
+<pre><code class="language-python">n = int(input("Número: "))
+suma = 0
+while n &gt; 0:
+    digito = n % 10
+    suma = suma + digito
+    n = n // 10
+print("La suma es:", suma)</code></pre></div><div class="code-block"><div class="code-header"><span>salida · Python 3.15.2</span></div>
+<pre><code class="language-plaintext">Número: 2745
+La suma es: 18</code></pre></div></div></div>
+        </section>
+
+        <section id="validar" class="section slide">
+            <h2>13. Ejemplo: validar una entrada</h2>
+<div class="grid-2"><div><div class="code-block"><div class="code-header"><span>pseudocódigo</span></div>
+<pre><code class="language-plaintext">ALGORITMO ValidarNota
+INICIO
+  REPETIR
+    ESCRIBIR «Ingrese nota (0 a 5):»
+    LEER nota
+  HASTA QUE nota ≥ 0 Y nota ≤ 5
+  ESCRIBIR «Nota válida:», nota
+FIN</code></pre></div></div><div><div class="code-block"><div class="code-header"><span>Python</span><a class="code-download" href="../ejemplos/clase-02/validar_nota.py" download aria-label="Descargar validar_nota.py con comentarios">Descargar .py</a></div>
+<pre><code class="language-python"># Python no tiene REPETIR…HASTA QUE
+while True:
+    nota = float(input("Nota (0 a 5): "))
+    if 0 &lt;= nota &lt;= 5:
+        break
+print("Nota válida:", nota)</code></pre></div><div class="code-block"><div class="code-header"><span>salida · Python 3.15.2</span></div>
+<pre><code class="language-plaintext">Nota (0 a 5): 7
+Nota (0 a 5): -1
+Nota (0 a 5): 4.5
+Nota válida: 4.5</code></pre></div></div></div>
+        </section>
+
+        <section id="fibonacci" class="section slide">
+            <h2>14. Ejemplo: secuencia de fibonacci</h2>
+<div class="grid-2"><div><div class="code-block"><div class="code-header"><span>pseudocódigo</span></div>
+<pre><code class="language-plaintext">ALGORITMO Fibonacci
+INICIO
+  LEER n
+  a ← 0
+  b ← 1
+  PARA i ← 1 HASTA n HACER
+    ESCRIBIR a
+    temp ← a + b
+    a ← b
+    b ← temp
+  FINPARA
+FIN</code></pre></div></div><div><div class="code-block"><div class="code-header"><span>Python</span><a class="code-download" href="../ejemplos/clase-02/fibonacci.py" download aria-label="Descargar fibonacci.py con comentarios">Descargar .py</a></div>
+<pre><code class="language-python">n = int(input("Términos: "))
+a, b = 0, 1
+for i in range(n):
+    print(a, end=" ")
+    a, b = b, a + b</code></pre></div><div class="code-block"><div class="code-header"><span>salida · Python 3.15.2</span></div>
+<pre><code class="language-plaintext">Términos: 8
+0 1 1 2 3 5 8 13</code></pre></div></div></div>
+        </section>
+
+        <nav class="class-footer-nav" data-course-footer aria-label="Navegación entre clases"></nav>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+    <script src="../assets/course.js"></script>
+    <script src="../assets/presentation.js"></script>
+</body>
+</html>

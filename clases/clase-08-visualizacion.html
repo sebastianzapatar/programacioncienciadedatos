@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clase 8: Visualización | Programación para la Ciencia de Datos</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/atom-one-dark.min.css">
+    <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body data-week="8">
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    <aside class="sidebar">
+        <div class="logo">
+            <a href="../index.html">
+                <p class="brand"><span class="brand-logo" data-logo="56"></span><span class="brand-name">PPCD</span></p>
+                <p class="logo-subtitle">Programación para la Ciencia de Datos · <span data-semestre></span></p>
+            </a>
+        </div>
+        <a href="../index.html" class="back-link"><span data-icon="home"></span>Portal del Curso</a>
+        <button type="button" class="present-btn" id="toggle-slides-btn" aria-pressed="false">
+            <span data-icon="presentation"></span>Modo Presentación <kbd>P</kbd>
+        </button>
+
+        <nav>
+            <div class="nav-group-title">Contenido de la Clase</div>
+            <ul>
+                <li><a href="#portada" class="active">Portada</a></li>
+                <li><a href="#elegir">1. ¿Qué gráfica usar?</a></li>
+                <li><a href="#librerias">2. Tres librerías</a></li>
+                <li><a href="#matplotlib">3. Matplotlib</a></li>
+                <li><a href="#seaborn">4. Seaborn</a></li>
+                <li><a href="#porcentajes">5. Comparar porcentajes</a></li>
+                <li><a href="#plotly">6. Plotly</a></li>
+                <li><a href="#actividad">7. Actividad</a></li>
+            </ul>
+            <div data-course-nav></div>
+        </nav>
+
+        <div class="sidebar-footer">Python 3.15 · PyCharm 2026.3</div>
+    </aside>
+
+    <main class="content" id="contenido">
+
+        <header id="portada" class="hero slide">
+            <div class="hero-badge">Clase 08 · Librerías II</div>
+            <h1>Ver lo que dicen los <span class="gradient-text">datos</span></h1>
+            <p>Elegiremos una gráfica según la pregunta y la crearemos con Matplotlib, Seaborn o Plotly.</p>
+            <div class="hero-meta"><span class="meta-pill"><span data-icon="target"></span>Elegir una gráfica</span><span class="meta-pill"><span data-icon="code"></span>3 librerías</span><span class="meta-pill"><span data-icon="wrench"></span>Datos de satisfacción</span></div>
+            <button type="button" class="hero-present" data-start-slides><span data-icon="presentation"></span>Iniciar presentación</button>
+        </header>
+
+        <section id="elegir" class="section slide">
+            <h2>1. La pregunta define la gráfica</h2>
+<div class="table-wrap"><table><thead><tr><th>¿Qué quieres saber?</th><th>Gráfica</th><th>Seaborn</th></tr></thead><tbody><tr><td>¿Cómo se distribuye una variable?</td><td>Histograma o caja</td><td><code>histplot</code>, <code>boxplot</code></td></tr><tr><td>¿Qué categoría es mayor?</td><td>Barras</td><td><code>countplot</code>, <code>barplot</code></td></tr><tr><td>¿Cómo cambia en el tiempo?</td><td>Líneas</td><td><code>lineplot</code></td></tr><tr><td>¿Hay relación entre dos variables?</td><td>Dispersión</td><td><code>scatterplot</code></td></tr><tr><td>¿Cómo varían los valores de una tabla?</td><td>Mapa de calor</td><td><code>heatmap</code></td></tr></tbody></table></div><div class="tip-box">Pon un título claro, nombra los ejes e indica las unidades. En las gráficas de barras, empieza el eje en cero.</div>
+        </section>
+
+        <section id="librerias" class="section slide">
+            <h2>2. Tres librerías</h2>
+<div class="grid-3"><div><div class="card card-primary"><h3>Matplotlib</h3><p>Es la base. Permite controlar cada detalle de la gráfica.</p></div></div><div><div class="card card-accent"><h3>Seaborn</h3><p>Usa Matplotlib y facilita las gráficas estadísticas con DataFrames.</p></div></div><div><div class="card card-success"><h3>Plotly</h3><p>Crea gráficas interactivas: puedes acercarte, filtrar y ver valores.</p></div></div></div><div class="code-block"><div class="code-header"><span>datos para los ejemplos</span></div>
+<pre><code class="language-python">from pathlib import Path
+import matplotlib.pyplot as plt
+import pandas as pd
+import seaborn as sns
+
+data = pd.read_csv(Path("datos") / "airline_loyalty.csv", index_col=0)</code></pre></div><p>Descarga <a href="../ejemplos/datos/airline_loyalty.csv" download>airline_loyalty.csv</a> y guárdalo en <code>datos/</code>. Los archivos para descargar ya incluyen este código.</p>
+        </section>
+
+        <section id="matplotlib" class="section slide">
+            <h2>3. Matplotlib: distribución de la edad</h2>
+<div class="grid-2"><div><div class="code-block"><div class="code-header"><span>histograma.py</span><a class="code-download" href="../ejemplos/clase-08/histograma.py" download aria-label="Descargar histograma.py con comentarios">Descargar .py</a></div>
+<pre><code class="language-python">fig, ax = plt.subplots(figsize=(7, 4.4))
+ax.hist(data["Age"], bins=range(5, 91, 5),
+        color="#0284c7", edgecolor="white")
+ax.set_title("Edad de los pasajeros")
+ax.set_xlabel("Edad (años)")
+ax.set_ylabel("Pasajeros")
+plt.show()</code></pre></div></div><div><figure class="figura"><img src="../assets/img/edad.png" alt="Histograma de la edad de los pasajeros; la mediana es 40 años"><figcaption>La mediana es de 40 años. El estilo se adaptó al fondo oscuro.</figcaption></figure></div></div><p><code>bins</code> define los intervalos. Prueba otros valores: pueden cambiar la forma que ves.</p>
+        </section>
+
+        <section id="seaborn" class="section slide">
+            <h2>4. Seaborn: satisfacción por clase</h2>
+<div class="grid-2"><div><div class="code-block"><div class="code-header"><span>satisfaccion.py</span><a class="code-download" href="../ejemplos/clase-08/satisfaccion.py" download aria-label="Descargar satisfaccion.py con comentarios">Descargar .py</a></div>
+<pre><code class="language-python">fig, ax = plt.subplots(figsize=(7, 4.4))
+sns.countplot(
+    data=data, x="Class", hue="satisfaction",
+    order=["Business", "Eco Plus", "Eco"],
+    ax=ax,
+)
+ax.set_title("Satisfacción según la clase")
+ax.set_xlabel("Clase")
+ax.set_ylabel("Pasajeros")
+plt.show()</code></pre></div></div><div><figure class="figura"><img src="../assets/img/satisfaccion.png" alt="Barras con la cantidad de pasajeros satisfechos y neutrales o insatisfechos en cada clase"><figcaption>El estilo se adaptó al fondo oscuro y las etiquetas se tradujeron.</figcaption></figure></div></div>
+        </section>
+
+        <section id="porcentajes" class="section slide">
+            <h2>5. Compara también los porcentajes</h2>
+<div class="table-wrap"><table><thead><tr><th>Clase</th><th>Neutral o insatisfecho</th><th>Satisfecho</th><th>% de satisfechos</th></tr></thead><tbody><tr><td>Business</td><td>15.185</td><td>34.480</td><td>69,4 %</td></tr><tr><td>Eco Plus</td><td>5.650</td><td>1.844</td><td>24,6 %</td></tr><tr><td>Eco</td><td>38.044</td><td>8.701</td><td>18,6 %</td></tr></tbody></table></div><div class="warn-box">Los grupos tienen tamaños distintos, así que también conviene comparar <strong>porcentajes</strong>. La gráfica muestra una relación, pero no prueba que la clase sea la causa.</div><p>Código que calcula esta tabla: <a class="code-download" href="../ejemplos/clase-08/porcentajes.py" download aria-label="Descargar porcentajes.py con comentarios">Descargar .py</a></p>
+        </section>
+
+        <section id="plotly" class="section slide">
+            <h2>6. Plotly: gráficas interactivas</h2>
+<div class="grid-2"><div><div class="code-block"><div class="code-header"><span>interactiva.py</span><a class="code-download" href="../ejemplos/clase-08/interactiva.py" download aria-label="Descargar interactiva.py con comentarios">Descargar .py</a></div>
+<pre><code class="language-python">import plotly.express as px
+
+fig = px.histogram(
+    data,
+    x="Flight Distance",
+    color="satisfaction",
+    nbins=15,
+    title="Distancia de vuelo y satisfacción",
+)
+fig.show()
+fig.write_html("resultados_interactivos.html")</code></pre></div></div><div><div class="card card-success"><h3>¿Qué puedes hacer?</h3><ul class="feature-list"><li>Ver valores al pasar el cursor</li><li>Acercar o alejar una zona</li><li>Ocultar grupos desde la leyenda</li><li>Guardar la gráfica como HTML y abrirla en un navegador</li></ul></div></div></div><div class="tip-box">Si hay miles de puntos, usa una muestra: <code>data.sample(5000, random_state=42)</code>. Con <code>random_state</code> obtendrás siempre las mismas filas.</div>
+        </section>
+
+        <section id="actividad" class="section slide">
+            <h2>7. Actividad</h2>
+<div class="objectives"><div class="objective"><span class="num">1</span><span>Compara la distancia de vuelo según la satisfacción con un <code>boxplot</code></span></div><div class="objective"><span class="num">2</span><span>Crea un mapa de calor con la calificación promedio de cada servicio</span></div><div class="objective"><span class="num">3</span><span>Haz una gráfica interactiva con Plotly</span></div><div class="objective"><span class="num">4</span><span>Escribe una conclusión por gráfica e indica qué no puedes afirmar con esos datos</span></div></div>
+        </section>
+
+        <nav class="class-footer-nav" data-course-footer aria-label="Navegación entre clases"></nav>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+    <script src="../assets/course.js"></script>
+    <script src="../assets/presentation.js"></script>
+</body>
+</html>

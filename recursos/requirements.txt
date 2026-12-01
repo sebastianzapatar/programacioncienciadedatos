@@ -1,0 +1,15 @@
+# Librerías del curso, probadas con Python 3.15.2 en macOS (Apple Silicon)
+# En Windows ARM se omite Streamlit: pyarrow no tiene un paquete listo para ese sistema
+# Instalar: python -m pip install -r requirements.txt
+imbalanced-learn==0.14.2
+joblib==1.6.0
+jupyter==1.1.1
+matplotlib==3.11.2
+numpy==2.5.5
+openpyxl==3.1.5
+pandas==3.1.2
+plotly==7.2.0
+pygame-ce==2.5.8
+scikit-learn==1.9.1
+seaborn==0.13.2
+streamlit==1.67.0; sys_platform != "win32" or platform_machine != "ARM64"

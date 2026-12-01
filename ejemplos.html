@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejemplos para descargar | Programación para la Ciencia de Datos</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/atom-one-dark.min.css">
+    <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    <aside class="sidebar">
+        <div class="logo">
+            <a href="index.html">
+                <p class="brand"><span class="brand-logo" data-logo="56"></span><span class="brand-name">PPCD</span></p>
+                <p class="logo-subtitle">Programación para la Ciencia de Datos · <span data-semestre></span></p>
+            </a>
+        </div>
+        <a href="index.html" class="back-link"><span data-icon="home"></span>Portal del Curso</a>
+        <button type="button" class="present-btn" id="toggle-slides-btn" aria-pressed="false">
+            <span data-icon="presentation"></span>Modo Presentación <kbd>P</kbd>
+        </button>
+
+        <nav>
+            <div class="nav-group-title">Ejemplos</div>
+            <ul>
+                <li><a href="#portada" class="active">Portada</a></li>
+                <li><a href="#todo">1. Descargar todo</a></li>
+                <li><a href="#estudiar">2. Cómo estudiar</a></li>
+                <li><a href="#datos">3. Datos</a></li>
+                <li><a href="#clase-0">4. Clase 0 · Inicio</a></li>
+                <li><a href="#clase-1">5. Clase 1 · Python y PyCharm</a></li>
+                <li><a href="#clase-2">6. Clase 2 · Algoritmos</a></li>
+                <li><a href="#clase-3">7. Clase 3 · Fundamentos</a></li>
+                <li><a href="#clase-4">8. Clase 4 · Arreglos</a></li>
+                <li><a href="#clase-5">9. Clase 5 · Funciones</a></li>
+                <li><a href="#clase-6">10. Clase 6 · POO</a></li>
+                <li><a href="#clase-7">11. Clase 7 · NumPy y pandas</a></li>
+                <li><a href="#clase-8">12. Clase 8 · Visualización</a></li>
+                <li><a href="#clase-9">13. Clase 9 · Proyectos</a></li>
+            </ul>
+            <div data-course-nav></div>
+        </nav>
+
+        <div class="sidebar-footer">Python 3.15 · PyCharm 2026.3</div>
+    </aside>
+
+    <main class="content" id="contenido">
+
+        <header id="portada" class="hero slide">
+            <div class="hero-badge"><span data-icon="code"></span>Ejemplos en Python</div>
+            <h1>Descarga, ejecuta y <span class="gradient-text">experimenta</span></h1>
+            <p>Todos los ejemplos en Python de las clases, con comentarios para entenderlos paso a paso.</p>
+            <div class="hero-meta"><span class="meta-pill"><span data-icon="code"></span>56 ejemplos</span><span class="meta-pill"><span data-icon="book"></span>Comentarios y retos</span><span class="meta-pill"><span data-icon="layers"></span>Datos incluidos</span></div>
+            <button type="button" class="hero-present" data-start-slides><span data-icon="presentation"></span>Iniciar presentación</button>
+        </header>
+
+        <section id="todo" class="section slide">
+            <h2>1. Descargar todo</h2>
+<div class="grid-2"><div><div class="card card-success"><h3>Descarga completa</h3><p>Incluye los 56 ejemplos, los datos, la lista de librerías y una guía (<code>README.md</code>).</p><a class="boton-grande" href="ejemplos/ejemplos-ppcd.zip" download>Descargar todo (.zip · 2,4 MB)</a><p>Si no tienes Python, PyCharm y uv, sigue primero la <a href="clases/clase-01-entorno.html">Clase 1</a>.</p></div></div><div><div class="card card-primary"><h3>Cómo empezar</h3><ol class="steps"><li><strong>Descomprime</strong> el archivo.</li><li>En PyCharm, elige <strong>File → Open</strong> y abre la carpeta <code>ejemplos-ppcd</code>.</li><li>En la terminal, ejecuta:</li></ol><div class="code-block"><div class="code-header"><span>Terminal de PyCharm</span></div>
+<pre><code class="language-bash">uv sync --locked
+uv run clase-01/verificar.py</code></pre></div><p>Al final debe aparecer <strong>¡Todo listo!</strong></p></div></div></div><div class="info-box">Para usar el botón <strong>Run</strong>, elige como intérprete el Python que está en <code>.venv</code>.</div>
+        </section>
+
+        <section id="estudiar" class="section slide">
+            <h2>2. Cómo estudiar cada ejemplo</h2>
+<div class="grid-2"><div><div class="card card-primary"><h3>Qué trae cada archivo</h3><ul class="feature-list"><li>Qué vas a aprender y cómo ejecutarlo</li><li>Comentarios que explican el código</li><li>En la Clase 2, también el pseudocódigo</li><li>Datos para probar, si el programa los pide</li><li>La salida esperada y un reto</li></ul></div></div><div><div class="card card-accent"><h3>Paso a paso</h3><ol class="steps"><li>Lee el código y piensa qué va a mostrar.</li><li>Ejecútalo y compara el resultado.</li><li>Usa el depurador para ver cómo cambian las variables.</li><li>Cambia un valor y ejecútalo otra vez.</li><li>Haz el reto.</li></ol></div></div></div><div class="warn-box"><strong>Hay errores a propósito:</strong> <code>errores_claros.py</code>, <code>diccionario_fijo.py</code> y <code>tuplas.py</code> terminan con un mensaje de error. <code>promedio.py</code>, de la Clase 1, muestra un resultado incorrecto para practicar con el depurador.</div>
+        </section>
+
+        <section id="datos" class="section slide">
+            <h2>3. Datos para los ejemplos</h2>
+<div class="table-wrap"><table><thead><tr><th>Archivo</th><th>Qué contiene</th><th>Clases</th><th></th></tr></thead><tbody><tr><td><code>airline_loyalty.csv</code></td><td>Encuesta de satisfacción de pasajeros: 103.904 filas</td><td>7, 8 y 9</td><td><a href="ejemplos/datos/airline_loyalty.csv" download>Descargar (12 MB)</a></td></tr><tr><td><code>diabetes_multiclase_4200.csv</code></td><td>Datos sintéticos y educativos: 4.200 filas</td><td>9</td><td><a href="ejemplos/datos/diabetes_multiclase_4200.csv" download>Descargar (0,3 MB)</a></td></tr></tbody></table></div><div class="tip-box">¿Descargaste un solo <code>.py</code>? Si usa un CSV, crea una carpeta <code>datos</code> junto a ese archivo y guarda allí el CSV. La descarga completa ya trae todo en su lugar.</div><p>La estructura de la tabla de la aerolínea corresponde a <a href="https://www.kaggle.com/datasets/teejmahal20/airline-passenger-satisfaction" target="_blank" rel="noopener">Airline Passenger Satisfaction</a>, publicada en Kaggle por TJ Klein a partir de datos de John D. El <code>README.md</code> explica las columnas de los dos archivos.</p>
+        </section>
+
+        <section id="clase-0" class="section slide">
+            <h2>4. Clase 0 · Inicio</h2>
+<div class="table-wrap"><table><thead><tr><th>Archivo</th><th>Tema</th><th>Descargar</th><th>Diapositiva</th></tr></thead><tbody><tr><td><code>promedio.py</code></td><td>Promedio de un grupo</td><td><a href="ejemplos/clase-00/promedio.py" download aria-label="Descargar promedio.py">Descargar</a></td><td><a href="clases/clase-00-inicio.html#python-en-accion" aria-label="Ver promedio.py en la clase">Ver en la clase</a></td></tr></tbody></table></div>
+        </section>
+
+        <section id="clase-1" class="section slide">
+            <h2>5. Clase 1 · Python y PyCharm</h2>
+<div class="table-wrap"><table><thead><tr><th>Archivo</th><th>Tema</th><th>Descargar</th><th>Diapositiva</th></tr></thead><tbody><tr><td><code>errores_claros.py</code></td><td>Errores más claros en Python 3.15</td><td><a href="ejemplos/clase-01/errores_claros.py" download aria-label="Descargar errores_claros.py">Descargar</a></td><td><a href="clases/clase-01-entorno.html#novedades" aria-label="Ver errores_claros.py en la clase">Ver en la clase</a></td></tr><tr><td><code>diccionario_fijo.py</code></td><td>frozendict: un diccionario que no cambia</td><td><a href="ejemplos/clase-01/diccionario_fijo.py" download aria-label="Descargar diccionario_fijo.py">Descargar</a></td><td><a href="clases/clase-01-entorno.html#novedades" aria-label="Ver diccionario_fijo.py en la clase">Ver en la clase</a></td></tr><tr><td><code>unir_listas.py</code></td><td>Unir listas con *</td><td><a href="ejemplos/clase-01/unir_listas.py" download aria-label="Descargar unir_listas.py">Descargar</a></td><td><a href="clases/clase-01-entorno.html#novedades-2" aria-label="Ver unir_listas.py en la clase">Ver en la clase</a></td></tr><tr><td><code>carga_diferida.py</code></td><td>Carga diferida con lazy import</td><td><a href="ejemplos/clase-01/carga_diferida.py" download aria-label="Descargar carga_diferida.py">Descargar</a></td><td><a href="clases/clase-01-entorno.html#novedades-2" aria-label="Ver carga_diferida.py en la clase">Ver en la clase</a></td></tr><tr><td><code>main.py</code></td><td>Tu primer programa</td><td><a href="ejemplos/clase-01/main.py" download aria-label="Descargar main.py">Descargar</a></td><td><a href="clases/clase-01-entorno.html#ejecutar" aria-label="Ver main.py en la clase">Ver en la clase</a></td></tr><tr><td><code>promedio.py</code></td><td>Encuentra el error con el depurador</td><td><a href="ejemplos/clase-01/promedio.py" download aria-label="Descargar promedio.py">Descargar</a></td><td><a href="clases/clase-01-entorno.html#depurador" aria-label="Ver promedio.py en la clase">Ver en la clase</a></td></tr><tr><td><code>verificar.py</code></td><td>Verificar el entorno</td><td><a href="ejemplos/clase-01/verificar.py" download aria-label="Descargar verificar.py">Descargar</a></td><td><a href="clases/clase-01-entorno.html#actividad" aria-label="Ver verificar.py en la clase">Ver en la clase</a></td></tr></tbody></table></div>
+        </section>
+
+        <section id="clase-2" class="section slide">
+            <h2>6. Clase 2 · Algoritmos</h2>
+<div class="table-wrap"><table><thead><tr><th>Archivo</th><th>Tema</th><th>Descargar</th><th>Diapositiva</th></tr></thead><tbody><tr><td><code>area_rectangulo.py</code></td><td>Área de un rectángulo</td><td><a href="ejemplos/clase-02/area_rectangulo.py" download aria-label="Descargar area_rectangulo.py">Descargar</a></td><td><a href="clases/clase-02-algoritmos.html#rectangulo" aria-label="Ver area_rectangulo.py en la clase">Ver en la clase</a></td></tr><tr><td><code>par_impar.py</code></td><td>Par o impar</td><td><a href="ejemplos/clase-02/par_impar.py" download aria-label="Descargar par_impar.py">Descargar</a></td><td><a href="clases/clase-02-algoritmos.html#par" aria-label="Ver par_impar.py en la clase">Ver en la clase</a></td></tr><tr><td><code>mayor_de_tres.py</code></td><td>El mayor de tres números</td><td><a href="ejemplos/clase-02/mayor_de_tres.py" download aria-label="Descargar mayor_de_tres.py">Descargar</a></td><td><a href="clases/clase-02-algoritmos.html#mayor" aria-label="Ver mayor_de_tres.py en la clase">Ver en la clase</a></td></tr><tr><td><code>suma_hasta_n.py</code></td><td>Suma de 1 a n</td><td><a href="ejemplos/clase-02/suma_hasta_n.py" download aria-label="Descargar suma_hasta_n.py">Descargar</a></td><td><a href="clases/clase-02-algoritmos.html#suma" aria-label="Ver suma_hasta_n.py en la clase">Ver en la clase</a></td></tr><tr><td><code>factorial.py</code></td><td>Factorial</td><td><a href="ejemplos/clase-02/factorial.py" download aria-label="Descargar factorial.py">Descargar</a></td><td><a href="clases/clase-02-algoritmos.html#factorial" aria-label="Ver factorial.py en la clase">Ver en la clase</a></td></tr><tr><td><code>promedio_notas.py</code></td><td>Promedio y aprobados</td><td><a href="ejemplos/clase-02/promedio_notas.py" download aria-label="Descargar promedio_notas.py">Descargar</a></td><td><a href="clases/clase-02-algoritmos.html#notas" aria-label="Ver promedio_notas.py en la clase">Ver en la clase</a></td></tr><tr><td><code>suma_digitos.py</code></td><td>Suma de los dígitos</td><td><a href="ejemplos/clase-02/suma_digitos.py" download aria-label="Descargar suma_digitos.py">Descargar</a></td><td><a href="clases/clase-02-algoritmos.html#digitos" aria-label="Ver suma_digitos.py en la clase">Ver en la clase</a></td></tr><tr><td><code>validar_nota.py</code></td><td>Validar una entrada</td><td><a href="ejemplos/clase-02/validar_nota.py" download aria-label="Descargar validar_nota.py">Descargar</a></td><td><a href="clases/clase-02-algoritmos.html#validar" aria-label="Ver validar_nota.py en la clase">Ver en la clase</a></td></tr><tr><td><code>fibonacci.py</code></td><td>Secuencia de Fibonacci</td><td><a href="ejemplos/clase-02/fibonacci.py" download aria-label="Descargar fibonacci.py">Descargar</a></td><td><a href="clases/clase-02-algoritmos.html#fibonacci" aria-label="Ver fibonacci.py en la clase">Ver en la clase</a></td></tr></tbody></table></div>
+        </section>
+
+        <section id="clase-3" class="section slide">
+            <h2>7. Clase 3 · Fundamentos</h2>
+<div class="table-wrap"><table><thead><tr><th>Archivo</th><th>Tema</th><th>Descargar</th><th>Diapositiva</th></tr></thead><tbody><tr><td><code>variables.py</code></td><td>Variables y tipos de datos</td><td><a href="ejemplos/clase-03/variables.py" download aria-label="Descargar variables.py">Descargar</a></td><td><a href="clases/clase-03-fundamentos.html#variables" aria-label="Ver variables.py en la clase">Ver en la clase</a></td></tr><tr><td><code>operadores.py</code></td><td>Operadores</td><td><a href="ejemplos/clase-03/operadores.py" download aria-label="Descargar operadores.py">Descargar</a></td><td><a href="clases/clase-03-fundamentos.html#operadores" aria-label="Ver operadores.py en la clase">Ver en la clase</a></td></tr><tr><td><code>entrada.py</code></td><td>Entrada y salida de datos</td><td><a href="ejemplos/clase-03/entrada.py" download aria-label="Descargar entrada.py">Descargar</a></td><td><a href="clases/clase-03-fundamentos.html#entrada" aria-label="Ver entrada.py en la clase">Ver en la clase</a></td></tr><tr><td><code>mayor.py</code></td><td>Decisiones con if, elif y else</td><td><a href="ejemplos/clase-03/mayor.py" download aria-label="Descargar mayor.py">Descargar</a></td><td><a href="clases/clase-03-fundamentos.html#condicionales" aria-label="Ver mayor.py en la clase">Ver en la clase</a></td></tr><tr><td><code>impares.py</code></td><td>Números impares con for</td><td><a href="ejemplos/clase-03/impares.py" download aria-label="Descargar impares.py">Descargar</a></td><td><a href="clases/clase-03-fundamentos.html#for" aria-label="Ver impares.py en la clase">Ver en la clase</a></td></tr><tr><td><code>triangulo.py</code></td><td>Triángulo con ciclos anidados</td><td><a href="ejemplos/clase-03/triangulo.py" download aria-label="Descargar triangulo.py">Descargar</a></td><td><a href="clases/clase-03-fundamentos.html#for" aria-label="Ver triangulo.py en la clase">Ver en la clase</a></td></tr><tr><td><code>multiplos.py</code></td><td>Múltiplos de 5 con while</td><td><a href="ejemplos/clase-03/multiplos.py" download aria-label="Descargar multiplos.py">Descargar</a></td><td><a href="clases/clase-03-fundamentos.html#while" aria-label="Ver multiplos.py en la clase">Ver en la clase</a></td></tr><tr><td><code>tabla.py</code></td><td>Tabla de multiplicar</td><td><a href="ejemplos/clase-03/tabla.py" download aria-label="Descargar tabla.py">Descargar</a></td><td><a href="clases/clase-03-fundamentos.html#actividad" aria-label="Ver tabla.py en la clase">Ver en la clase</a></td></tr></tbody></table></div>
+        </section>
+
+        <section id="clase-4" class="section slide">
+            <h2>8. Clase 4 · Arreglos</h2>
+<div class="table-wrap"><table><thead><tr><th>Archivo</th><th>Tema</th><th>Descargar</th><th>Diapositiva</th></tr></thead><tbody><tr><td><code>listas.py</code></td><td>Listas: acceder a los datos</td><td><a href="ejemplos/clase-04/listas.py" download aria-label="Descargar listas.py">Descargar</a></td><td><a href="clases/clase-04-arreglos.html#listas" aria-label="Ver listas.py en la clase">Ver en la clase</a></td></tr><tr><td><code>metodos.py</code></td><td>Listas: modificar los datos</td><td><a href="ejemplos/clase-04/metodos.py" download aria-label="Descargar metodos.py">Descargar</a></td><td><a href="clases/clase-04-arreglos.html#metodos-listas" aria-label="Ver metodos.py en la clase">Ver en la clase</a></td></tr><tr><td><code>tuplas.py</code></td><td>Tuplas</td><td><a href="ejemplos/clase-04/tuplas.py" download aria-label="Descargar tuplas.py">Descargar</a></td><td><a href="clases/clase-04-arreglos.html#tuplas" aria-label="Ver tuplas.py en la clase">Ver en la clase</a></td></tr><tr><td><code>conjuntos.py</code></td><td>Conjuntos</td><td><a href="ejemplos/clase-04/conjuntos.py" download aria-label="Descargar conjuntos.py">Descargar</a></td><td><a href="clases/clase-04-arreglos.html#conjuntos" aria-label="Ver conjuntos.py en la clase">Ver en la clase</a></td></tr><tr><td><code>diccionarios.py</code></td><td>Diccionarios</td><td><a href="ejemplos/clase-04/diccionarios.py" download aria-label="Descargar diccionarios.py">Descargar</a></td><td><a href="clases/clase-04-arreglos.html#diccionarios" aria-label="Ver diccionarios.py en la clase">Ver en la clase</a></td></tr></tbody></table></div>
+        </section>
+
+        <section id="clase-5" class="section slide">
+            <h2>9. Clase 5 · Funciones</h2>
+<div class="table-wrap"><table><thead><tr><th>Archivo</th><th>Tema</th><th>Descargar</th><th>Diapositiva</th></tr></thead><tbody><tr><td><code>potencia.py</code></td><td>Crear una función</td><td><a href="ejemplos/clase-05/potencia.py" download aria-label="Descargar potencia.py">Descargar</a></td><td><a href="clases/clase-05-funciones.html#definir" aria-label="Ver potencia.py en la clase">Ver en la clase</a></td></tr><tr><td><code>return_print.py</code></td><td>La diferencia entre return y print</td><td><a href="ejemplos/clase-05/return_print.py" download aria-label="Descargar return_print.py">Descargar</a></td><td><a href="clases/clase-05-funciones.html#return" aria-label="Ver return_print.py en la clase">Ver en la clase</a></td></tr><tr><td><code>factura.py</code></td><td>Valores por defecto y argumentos con nombre</td><td><a href="ejemplos/clase-05/factura.py" download aria-label="Descargar factura.py">Descargar</a></td><td><a href="clases/clase-05-funciones.html#parametros" aria-label="Ver factura.py en la clase">Ver en la clase</a></td></tr><tr><td><code>listas.py</code></td><td>Funciones que reciben listas</td><td><a href="ejemplos/clase-05/listas.py" download aria-label="Descargar listas.py">Descargar</a></td><td><a href="clases/clase-05-funciones.html#listas" aria-label="Ver listas.py en la clase">Ver en la clase</a></td></tr><tr><td><code>dados.py</code></td><td>Usar funciones de un módulo</td><td><a href="ejemplos/clase-05/dados.py" download aria-label="Descargar dados.py">Descargar</a></td><td><a href="clases/clase-05-funciones.html#modulos" aria-label="Ver dados.py en la clase">Ver en la clase</a></td></tr><tr><td><code>factorial.py</code></td><td>Función factorial</td><td><a href="ejemplos/clase-05/factorial.py" download aria-label="Descargar factorial.py">Descargar</a></td><td><a href="clases/clase-05-funciones.html#actividad" aria-label="Ver factorial.py en la clase">Ver en la clase</a></td></tr><tr><td><code>palabras.py</code></td><td>Invertir una palabra</td><td><a href="ejemplos/clase-05/palabras.py" download aria-label="Descargar palabras.py">Descargar</a></td><td><a href="clases/clase-05-funciones.html#actividad" aria-label="Ver palabras.py en la clase">Ver en la clase</a></td></tr></tbody></table></div>
+        </section>
+
+        <section id="clase-6" class="section slide">
+            <h2>10. Clase 6 · POO</h2>
+<div class="table-wrap"><table><thead><tr><th>Archivo</th><th>Tema</th><th>Descargar</th><th>Diapositiva</th></tr></thead><tbody><tr><td><code>carro.py</code></td><td>Nuestra primera clase</td><td><a href="ejemplos/clase-06/carro.py" download aria-label="Descargar carro.py">Descargar</a></td><td><a href="clases/clase-06-poo.html#clase" aria-label="Ver carro.py en la clase">Ver en la clase</a></td></tr><tr><td><code>herencia.py</code></td><td>Herencia</td><td><a href="ejemplos/clase-06/herencia.py" download aria-label="Descargar herencia.py">Descargar</a></td><td><a href="clases/clase-06-poo.html#herencia" aria-label="Ver herencia.py en la clase">Ver en la clase</a></td></tr><tr><td><code>cuenta_bancaria.py</code></td><td>Caso: cuenta bancaria</td><td><a href="ejemplos/clase-06/cuenta_bancaria.py" download aria-label="Descargar cuenta_bancaria.py">Descargar</a></td><td><a href="clases/clase-06-poo.html#cuenta" aria-label="Ver cuenta_bancaria.py en la clase">Ver en la clase</a></td></tr></tbody></table></div>
+        </section>
+
+        <section id="clase-7" class="section slide">
+            <h2>11. Clase 7 · NumPy y pandas</h2>
+<div class="table-wrap"><table><thead><tr><th>Archivo</th><th>Tema</th><th>Descargar</th><th>Diapositiva</th></tr></thead><tbody><tr><td><code>arreglos.py</code></td><td>NumPy: crear arreglos</td><td><a href="ejemplos/clase-07/arreglos.py" download aria-label="Descargar arreglos.py">Descargar</a></td><td><a href="clases/clase-07-numpy-pandas.html#numpy" aria-label="Ver arreglos.py en la clase">Ver en la clase</a></td></tr><tr><td><code>vectorizar.py</code></td><td>NumPy: operar con todos los datos</td><td><a href="ejemplos/clase-07/vectorizar.py" download aria-label="Descargar vectorizar.py">Descargar</a></td><td><a href="clases/clase-07-numpy-pandas.html#vectorizar" aria-label="Ver vectorizar.py en la clase">Ver en la clase</a></td></tr><tr><td><code>estudiantes.py</code></td><td>pandas: crear una tabla</td><td><a href="ejemplos/clase-07/estudiantes.py" download aria-label="Descargar estudiantes.py">Descargar</a></td><td><a href="clases/clase-07-numpy-pandas.html#dataframe" aria-label="Ver estudiantes.py en la clase">Ver en la clase</a></td></tr><tr><td><code>filtros.py</code></td><td>pandas: seleccionar y filtrar</td><td><a href="ejemplos/clase-07/filtros.py" download aria-label="Descargar filtros.py">Descargar</a></td><td><a href="clases/clase-07-numpy-pandas.html#seleccion" aria-label="Ver filtros.py en la clase">Ver en la clase</a></td></tr><tr><td><code>columnas.py</code></td><td>pandas: crear columnas y ordenar</td><td><a href="ejemplos/clase-07/columnas.py" download aria-label="Descargar columnas.py">Descargar</a></td><td><a href="clases/clase-07-numpy-pandas.html#transformar" aria-label="Ver columnas.py en la clase">Ver en la clase</a></td></tr><tr><td><code>resumen.py</code></td><td>pandas: agrupar y resumir</td><td><a href="ejemplos/clase-07/resumen.py" download aria-label="Descargar resumen.py">Descargar</a></td><td><a href="clases/clase-07-numpy-pandas.html#agrupar" aria-label="Ver resumen.py en la clase">Ver en la clase</a></td></tr><tr><td><code>nulos.py</code></td><td>pandas: datos nulos</td><td><a href="ejemplos/clase-07/nulos.py" download aria-label="Descargar nulos.py">Descargar</a></td><td><a href="clases/clase-07-numpy-pandas.html#nulos" aria-label="Ver nulos.py en la clase">Ver en la clase</a></td></tr><tr><td><code>aerolinea.py</code></td><td>pandas: leer y explorar un archivo</td><td><a href="ejemplos/clase-07/aerolinea.py" download aria-label="Descargar aerolinea.py">Descargar</a></td><td><a href="clases/clase-07-numpy-pandas.html#leer" aria-label="Ver aerolinea.py en la clase">Ver en la clase</a></td></tr></tbody></table></div>
+        </section>
+
+        <section id="clase-8" class="section slide">
+            <h2>12. Clase 8 · Visualización</h2>
+<div class="table-wrap"><table><thead><tr><th>Archivo</th><th>Tema</th><th>Descargar</th><th>Diapositiva</th></tr></thead><tbody><tr><td><code>histograma.py</code></td><td>Matplotlib: distribución de la edad</td><td><a href="ejemplos/clase-08/histograma.py" download aria-label="Descargar histograma.py">Descargar</a></td><td><a href="clases/clase-08-visualizacion.html#matplotlib" aria-label="Ver histograma.py en la clase">Ver en la clase</a></td></tr><tr><td><code>satisfaccion.py</code></td><td>Seaborn: satisfacción por clase</td><td><a href="ejemplos/clase-08/satisfaccion.py" download aria-label="Descargar satisfaccion.py">Descargar</a></td><td><a href="clases/clase-08-visualizacion.html#seaborn" aria-label="Ver satisfaccion.py en la clase">Ver en la clase</a></td></tr><tr><td><code>porcentajes.py</code></td><td>Comparar cantidades y porcentajes</td><td><a href="ejemplos/clase-08/porcentajes.py" download aria-label="Descargar porcentajes.py">Descargar</a></td><td><a href="clases/clase-08-visualizacion.html#porcentajes" aria-label="Ver porcentajes.py en la clase">Ver en la clase</a></td></tr><tr><td><code>interactiva.py</code></td><td>Plotly: gráfica interactiva</td><td><a href="ejemplos/clase-08/interactiva.py" download aria-label="Descargar interactiva.py">Descargar</a></td><td><a href="clases/clase-08-visualizacion.html#plotly" aria-label="Ver interactiva.py en la clase">Ver en la clase</a></td></tr></tbody></table></div>
+        </section>
+
+        <section id="clase-9" class="section slide">
+            <h2>13. Clase 9 · Proyectos</h2>
+<div class="table-wrap"><table><thead><tr><th>Archivo</th><th>Tema</th><th>Descargar</th><th>Diapositiva</th></tr></thead><tbody><tr><td><code>gini.py</code></td><td>¿Cómo decide un árbol?</td><td><a href="ejemplos/clase-09/gini.py" download aria-label="Descargar gini.py">Descargar</a></td><td><a href="clases/clase-09-proyectos.html#gini" aria-label="Ver gini.py en la clase">Ver en la clase</a></td></tr><tr><td><code>arbol.py</code></td><td>Entrenar y evaluar un árbol</td><td><a href="ejemplos/clase-09/arbol.py" download aria-label="Descargar arbol.py">Descargar</a></td><td><a href="clases/clase-09-proyectos.html#modelo" aria-label="Ver arbol.py en la clase">Ver en la clase</a></td></tr><tr><td><code>diabetes.py</code></td><td>Reunir los pasos en un Pipeline</td><td><a href="ejemplos/clase-09/diabetes.py" download aria-label="Descargar diabetes.py">Descargar</a></td><td><a href="clases/clase-09-proyectos.html#pipeline" aria-label="Ver diabetes.py en la clase">Ver en la clase</a></td></tr><tr><td><code>tablero.py</code></td><td>Tablero con Streamlit</td><td><a href="ejemplos/clase-09/tablero.py" download aria-label="Descargar tablero.py">Descargar</a></td><td><a href="clases/clase-09-proyectos.html#tablero" aria-label="Ver tablero.py en la clase">Ver en la clase</a></td></tr></tbody></table></div>
+        </section>
+
+        
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+    <script src="assets/course.js"></script>
+    <script src="assets/presentation.js"></script>
+</body>
+</html>

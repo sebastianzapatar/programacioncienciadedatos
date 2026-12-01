@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clase 9: Proyectos de ciencia de datos | Programación para la Ciencia de Datos</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/atom-one-dark.min.css">
+    <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body data-week="9">
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    <aside class="sidebar">
+        <div class="logo">
+            <a href="../index.html">
+                <p class="brand"><span class="brand-logo" data-logo="56"></span><span class="brand-name">PPCD</span></p>
+                <p class="logo-subtitle">Programación para la Ciencia de Datos · <span data-semestre></span></p>
+            </a>
+        </div>
+        <a href="../index.html" class="back-link"><span data-icon="home"></span>Portal del Curso</a>
+        <button type="button" class="present-btn" id="toggle-slides-btn" aria-pressed="false">
+            <span data-icon="presentation"></span>Modo Presentación <kbd>P</kbd>
+        </button>
+
+        <nav>
+            <div class="nav-group-title">Contenido de la Clase</div>
+            <ul>
+                <li><a href="#portada" class="active">Portada</a></li>
+                <li><a href="#asum">1. Metodología ASUM</a></li>
+                <li><a href="#estructura">2. Estructura</a></li>
+                <li><a href="#gini">3. Árbol de decisión</a></li>
+                <li><a href="#modelo">4. Entrenar y evaluar</a></li>
+                <li><a href="#pipeline">5. Pipeline</a></li>
+                <li><a href="#pipeline-2">6. Resultados</a></li>
+                <li><a href="#metricas">7. Métricas</a></li>
+                <li><a href="#tablero">8. Tablero</a></li>
+                <li><a href="#actividad">9. Proyecto</a></li>
+            </ul>
+            <div data-course-nav></div>
+        </nav>
+
+        <div class="sidebar-footer">Python 3.15 · PyCharm 2026.3</div>
+    </aside>
+
+    <main class="content" id="contenido">
+
+        <header id="portada" class="hero slide">
+            <div class="hero-badge">Clase 09 · Proyectos</div>
+            <h1>De los datos a una <span class="gradient-text">solución</span></h1>
+            <p>Reuniremos lo aprendido en un proyecto organizado que otra persona pueda ejecutar.</p>
+            <div class="hero-meta"><span class="meta-pill"><span data-icon="target"></span>Organizar un proyecto</span><span class="meta-pill"><span data-icon="code"></span>Entrenar y evaluar</span><span class="meta-pill"><span data-icon="wrench"></span>ASUM y scikit-learn</span></div>
+            <button type="button" class="hero-present" data-start-slides><span data-icon="presentation"></span>Iniciar presentación</button>
+        </header>
+
+        <section id="asum" class="section slide">
+            <h2>1. Metodología ASUM</h2>
+<div class="pipeline"><div class="pipeline-step">Analizar<small>problema y objetivos</small></div><span class="pipeline-arrow">→</span><div class="pipeline-step">Diseñar<small>datos y solución</small></div><span class="pipeline-arrow">→</span><div class="pipeline-step">Configurar y construir<small>preparar, modelar y probar</small></div><span class="pipeline-arrow">→</span><div class="pipeline-step">Desplegar<small>poner en uso</small></div><span class="pipeline-arrow">→</span><div class="pipeline-step">Operar y optimizar<small>revisar y mejorar</small></div></div><p>La <strong>gestión del proyecto</strong> acompaña todas las fases.</p><div class="info-box">No siempre se avanza en línea recta: lo que descubres en los datos puede llevarte a replantear el problema.</div>
+        </section>
+
+        <section id="estructura" class="section slide">
+            <h2>2. Estructura de un proyecto</h2>
+<div class="grid-2"><div><div class="code-block"><div class="code-header"><span>proyecto_diabetes_multiclase/ (resumen)</span></div>
+<pre><code class="language-plaintext">├── artifacts/       # modelo y métricas
+├── config/          # parámetros
+├── data/
+│   └── raw/         # datos originales
+├── notebooks/       # exploración
+├── scripts/         # entrenar y revisar datos
+├── src/             # código reutilizable
+├── tests/           # pruebas automáticas
+├── Dockerfile
+├── pyproject.toml   # dependencias
+└── README.md        # instrucciones</code></pre></div></div><div><div class="card card-success"><h3>Buenas prácticas</h3><ul class="feature-list"><li>No modifiques los datos originales</li><li>Explora en notebooks y pasa a <code>src/</code> el código que reutilices</li><li>Usa rutas relativas</li><li>En proyectos con uv, sube <code>pyproject.toml</code> y <code>uv.lock</code> a Git</li><li>No subas contraseñas, archivos <code>.env</code> ni datos personales a Git</li></ul></div></div></div>
+        </section>
+
+        <section id="gini" class="section slide">
+            <h2>3. ¿Cómo decide un árbol?</h2>
+<p>Un árbol busca preguntas que separen mejor las clases. El índice <strong>Gini</strong> mide qué tan mezclado está un grupo: si es 0, todos sus elementos son de la misma clase.</p><div class="grid-2"><div class="code-block"><div class="code-header"><span>gini.py</span><a class="code-download" href="../ejemplos/clase-09/gini.py" download aria-label="Descargar gini.py con comentarios">Descargar .py</a></div>
+<pre><code class="language-python">import numpy as np
+
+def criterio_gini(y):
+    _, conteos = np.unique(y, return_counts=True)
+    proporciones = conteos / len(y)
+    return 1 - np.sum(proporciones ** 2)
+
+for grupo in ([0, 0, 0, 0], [0, 0, 0, 1], [0, 0, 1, 1]):
+    print(grupo, "→", float(criterio_gini(grupo)))</code></pre></div><div class="code-block"><div class="code-header"><span>salida · Python 3.15.2</span></div>
+<pre><code class="language-plaintext">[0, 0, 0, 0] → 0.0
+[0, 0, 0, 1] → 0.375
+[0, 0, 1, 1] → 0.5</code></pre></div></div><div class="analogy-box">Es como jugar a <em>Adivina quién</em>: conviene hacer la pregunta que mejor separe las opciones.</div>
+        </section>
+
+        <section id="modelo" class="section slide">
+            <h2>4. Entrenar y evaluar un árbol</h2>
+<div class="grid-2"><div class="code-block"><div class="code-header"><span>arbol.py</span><a class="code-download" href="../ejemplos/clase-09/arbol.py" download aria-label="Descargar arbol.py con comentarios">Descargar .py</a></div>
+<pre><code class="language-python">from sklearn.datasets import make_moons
+from sklearn.model_selection import train_test_split
+from sklearn.tree import DecisionTreeClassifier
+
+X, y = make_moons(n_samples=600, noise=0.3, random_state=42)
+X_tr, X_te, y_tr, y_te = train_test_split(
+    X, y, test_size=0.25, stratify=y, random_state=42)
+
+print("profundidad | entrenamiento | prueba")
+for p in (1, 4, None):
+    arbol = DecisionTreeClassifier(max_depth=p, random_state=42)
+    arbol.fit(X_tr, y_tr)
+    ent = arbol.score(X_tr, y_tr)
+    pru = arbol.score(X_te, y_te)
+    print(f"{str(p):&gt;11} | {ent:&gt;13.2f} | {pru:.2f}")</code></pre></div><div class="code-block"><div class="code-header"><span>salida · Python 3.15.2</span></div>
+<pre><code class="language-plaintext">profundidad | entrenamiento | prueba
+          1 |          0.82 | 0.85
+          4 |          0.90 | 0.91
+       None |          1.00 | 0.89</code></pre></div></div><div class="warn-box"><strong>Sobreajuste:</strong> si un modelo acierta mucho más en entrenamiento que en prueba, puede haber memorizado detalles que no se repiten en datos nuevos. Para elegir la profundidad, usa validación cruzada y deja la prueba para el final.</div>
+        </section>
+
+        <section id="pipeline" class="section slide">
+            <h2>5. Reunir los pasos en un Pipeline</h2>
+<div class="grid-2"><div><div class="code-block"><div class="code-header"><span>diabetes.py · cargar y separar</span><a class="code-download" href="../ejemplos/clase-09/diabetes.py" download aria-label="Descargar diabetes.py con comentarios">Descargar .py</a></div>
+<pre><code class="language-python">import pandas as pd
+from sklearn.compose import ColumnTransformer
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.impute import SimpleImputer
+from sklearn.metrics import classification_report
+from sklearn.model_selection import train_test_split
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import OneHotEncoder
+
+ruta = "datos/diabetes_multiclase_4200.csv"
+df = pd.read_csv(ruta, encoding="utf-8-sig")
+X = df.drop(columns=["id_paciente", "estado_diabetes"])
+y = df["estado_diabetes"]
+X_tr, X_te, y_tr, y_te = train_test_split(
+    X, y, test_size=0.2, stratify=y, random_state=42)</code></pre></div></div><div><div class="code-block"><div class="code-header"><span>diabetes.py · preparar y entrenar</span></div>
+<pre><code class="language-python">preparar = ColumnTransformer([
+    ("sexo", make_pipeline(
+        SimpleImputer(strategy="most_frequent"),
+        OneHotEncoder(handle_unknown="ignore")), ["sexo"]),
+], remainder=SimpleImputer(strategy="median"))
+
+modelo = make_pipeline(preparar, RandomForestClassifier(
+    class_weight="balanced", random_state=42))
+modelo.fit(X_tr, y_tr)
+print(classification_report(y_te, modelo.predict(X_te)))</code></pre></div></div></div>
+        </section>
+
+        <section id="pipeline-2" class="section slide">
+            <h2>6. ¿Qué obtuvimos con el Pipeline?</h2>
+<div class="code-block"><div class="code-header"><span>salida de diabetes.py · Python 3.15.2</span></div>
+<pre><code class="language-plaintext">              precision    recall  f1-score   support
+
+    Diabetes       0.91      0.95      0.93        75
+ No_diabetes       0.98      0.97      0.98       562
+  Sospechoso       0.91      0.91      0.91       203
+
+    accuracy                           0.96       840
+   macro avg       0.93      0.94      0.94       840
+weighted avg       0.96      0.96      0.96       840</code></pre></div><div class="key-ideas"><div class="key-idea"><h3>Reúne los pasos</h3><p>Prepara los datos y entrena el modelo en un solo objeto.</p></div><div class="key-idea"><h3>Evita la fuga de datos</h3><p>Calcula los reemplazos solo con los datos de entrenamiento.</p></div><div class="key-idea"><h3>Se puede reutilizar</h3><p>Aplica los mismos pasos a los datos nuevos.</p></div></div><div class="warn-box">Los datos (<a href="../ejemplos/datos/diabetes_multiclase_4200.csv" download>descargar CSV</a>) son <strong>sintéticos y educativos</strong>; este modelo no sirve para hacer diagnósticos.</div>
+        </section>
+
+        <section id="metricas" class="section slide">
+            <h2>7. ¿Cómo saber si el modelo es bueno?</h2>
+<div class="table-wrap"><table><thead><tr><th>Métrica</th><th>Qué responde</th></tr></thead><tbody><tr><td>Exactitud (<em>accuracy</em>)</td><td>¿Qué parte de todas las predicciones fue correcta?</td></tr><tr><td>Precisión</td><td>De los casos que asignó a una clase, ¿cuántos eran de esa clase?</td></tr><tr><td>Sensibilidad (<em>recall</em>)</td><td>De los casos reales de una clase, ¿cuántos encontró?</td></tr><tr><td>F1</td><td>¿Cuál es el equilibrio entre precisión y sensibilidad?</td></tr></tbody></table></div><div class="info-box">Si hay muchos más casos de una clase que de otra, la exactitud puede engañar. Revisa las métricas <strong>de cada clase</strong> y piensa en las consecuencias de cada error.</div>
+        </section>
+
+        <section id="tablero" class="section slide">
+            <h2>8. Presentar los resultados con Streamlit</h2>
+<div class="grid-2"><div><div class="code-block"><div class="code-header"><span>tablero.py</span><a class="code-download" href="../ejemplos/clase-09/tablero.py" download aria-label="Descargar tablero.py con comentarios">Descargar .py</a></div>
+<pre><code class="language-python">from pathlib import Path
+import pandas as pd
+import streamlit as st
+
+st.set_page_config(page_title="Aerolínea", layout="wide")
+st.title("Satisfacción de pasajeros")
+
+ruta = Path(__file__).parent / "datos" / "airline_loyalty.csv"
+data = pd.read_csv(ruta, index_col=0)
+clase = st.selectbox("Clase", sorted(data["Class"].unique()))
+filtro = data[data["Class"] == clase]
+
+st.metric("Pasajeros", len(filtro))
+st.bar_chart(filtro["satisfaction"].value_counts())</code></pre></div></div><div><div><div class="code-block"><div class="code-header"><span>Terminal de PyCharm</span></div>
+<pre><code class="language-bash">uv run streamlit run tablero.py</code></pre></div><p>Si usas pip, ejecuta <code>python -m streamlit run tablero.py</code>. Se abrirá en el navegador. Para detenerlo, pulsa <kbd>Ctrl</kbd> + <kbd>C</kbd> en la terminal.</p><div class="tip-box"><code>Path(__file__).parent</code> es la carpeta donde está el programa. Así la ruta funciona en cualquier computador.</div></div></div></div>
+        </section>
+
+        <section id="actividad" class="section slide">
+            <h2>9. Lista de revisión del proyecto</h2>
+<div class="objectives"><div class="objective"><span class="num">1</span><span>Define el problema y quién usará la solución</span></div><div class="objective"><span class="num">2</span><span>Explora los datos y documenta su calidad</span></div><div class="objective"><span class="num">3</span><span>Separa los datos de entrenamiento y prueba antes de ajustar el preprocesamiento</span></div><div class="objective"><span class="num">4</span><span>Compara el modelo con uno sencillo</span></div><div class="objective"><span class="num">5</span><span>Explica las métricas y los límites</span></div><div class="objective"><span class="num">6</span><span>Incluye <code>README.md</code>, <code>pyproject.toml</code> y <code>uv.lock</code></span></div><div class="objective"><span class="num">7</span><span>Comprueba que otra persona pueda ejecutarlo</span></div></div>
+        </section>
+
+        <nav class="class-footer-nav" data-course-footer aria-label="Navegación entre clases"></nav>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+    <script src="../assets/course.js"></script>
+    <script src="../assets/presentation.js"></script>
+</body>
+</html>

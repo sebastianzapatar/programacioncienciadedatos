@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clase 3: Fundamentos de Python | Programación para la Ciencia de Datos</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/atom-one-dark.min.css">
+    <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body data-week="3">
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    <aside class="sidebar">
+        <div class="logo">
+            <a href="../index.html">
+                <p class="brand"><span class="brand-logo" data-logo="56"></span><span class="brand-name">PPCD</span></p>
+                <p class="logo-subtitle">Programación para la Ciencia de Datos · <span data-semestre></span></p>
+            </a>
+        </div>
+        <a href="../index.html" class="back-link"><span data-icon="home"></span>Portal del Curso</a>
+        <button type="button" class="present-btn" id="toggle-slides-btn" aria-pressed="false">
+            <span data-icon="presentation"></span>Modo Presentación <kbd>P</kbd>
+        </button>
+
+        <nav>
+            <div class="nav-group-title">Contenido de la Clase</div>
+            <ul>
+                <li><a href="#portada" class="active">Portada</a></li>
+                <li><a href="#variables">1. Variables</a></li>
+                <li><a href="#nombres">2. Nombres</a></li>
+                <li><a href="#operadores">3. Operadores</a></li>
+                <li><a href="#entrada">4. Entrada y salida</a></li>
+                <li><a href="#condicionales">5. Condicionales</a></li>
+                <li><a href="#for">6. Ciclo for</a></li>
+                <li><a href="#while">7. Ciclo while</a></li>
+                <li><a href="#actividad">8. Actividad</a></li>
+            </ul>
+            <div data-course-nav></div>
+        </nav>
+
+        <div class="sidebar-footer">Python 3.15 · PyCharm 2026.3</div>
+    </aside>
+
+    <main class="content" id="contenido">
+
+        <header id="portada" class="hero slide">
+            <div class="hero-badge">Clase 03 · Fundamentos</div>
+            <h1>Los primeros pasos con <span class="gradient-text">Python</span></h1>
+            <p>Guardaremos datos, haremos operaciones, tomaremos decisiones y repetiremos instrucciones.</p>
+            <div class="hero-meta"><span class="meta-pill"><span data-icon="target"></span>Escribir programas cortos</span><span class="meta-pill"><span data-icon="code"></span>Variables y operadores</span><span class="meta-pill"><span data-icon="wrench"></span>Condicionales y ciclos</span></div>
+            <button type="button" class="hero-present" data-start-slides><span data-icon="presentation"></span>Iniciar presentación</button>
+        </header>
+
+        <section id="variables" class="section slide">
+            <h2>1. Variables y tipos de datos</h2>
+<p>Una variable es un nombre que permite usar un dato guardado en memoria mientras el programa se ejecuta.</p><div class="grid-2"><div class="code-block"><div class="code-header"><span>variables.py</span><a class="code-download" href="../ejemplos/clase-03/variables.py" download aria-label="Descargar variables.py con comentarios">Descargar .py</a></div>
+<pre><code class="language-python">nombre_persona = "Juan"
+edad = 38
+estatura = 1.7
+vivo = True
+
+print(type(nombre_persona))
+print(type(edad))
+print(type(estatura))
+print(type(vivo))</code></pre></div><div class="code-block"><div class="code-header"><span>salida · Python 3.15.2</span></div>
+<pre><code class="language-plaintext">&lt;class 'str'&gt;
+&lt;class 'int'&gt;
+&lt;class 'float'&gt;
+&lt;class 'bool'&gt;</code></pre></div></div><div class="table-wrap"><table><thead><tr><th>Tipo</th><th>Guarda</th><th>Ejemplo</th></tr></thead><tbody><tr><td><code>str</code></td><td>Texto</td><td><code>"Ana"</code></td></tr><tr><td><code>int</code></td><td>Números enteros</td><td><code>38</code></td></tr><tr><td><code>float</code></td><td>Números decimales</td><td><code>1.7</code></td></tr><tr><td><code>bool</code></td><td>Verdadero o falso</td><td><code>True</code></td></tr></tbody></table></div>
+        </section>
+
+        <section id="nombres" class="section slide">
+            <h2>2. Cómo nombrar variables</h2>
+<div class="grid-2"><div><div class="card card-success"><h3>Recomendado</h3><ul class="feature-list"><li>Nombres que expliquen el dato: <code>promedio_notas</code></li><li><code>snake_case</code>, la convención de Python</li><li>El mismo estilo en todo el proyecto</li></ul></div></div><div><div class="card card-danger"><h3>Evita</h3><ul class="feature-list"><li>Empezar con un número: <code>1nota</code> produce un error</li><li>Usar espacios o guiones: <code>nota-final</code></li><li>Reutilizar nombres de Python: <code>list</code>, <code>sum</code>, <code>input</code></li></ul></div></div></div>
+        </section>
+
+        <section id="operadores" class="section slide">
+            <h2>3. Operadores</h2>
+<div class="table-wrap"><table><thead><tr><th>Tipo</th><th>Operadores</th><th>Resultado</th></tr></thead><tbody><tr><td>Aritméticos</td><td><code>+</code> <code>-</code> <code>*</code> <code>/</code> <code>%</code> <code>//</code> <code>**</code></td><td>Número</td></tr><tr><td>Relacionales</td><td><code>&gt;</code> <code>&gt;=</code> <code>&lt;</code> <code>&lt;=</code> <code>==</code> <code>!=</code></td><td>Verdadero o falso</td></tr><tr><td>Lógicos</td><td><code>not</code> <code>and</code> <code>or</code></td><td>Verdadero o falso, al usarlos con condiciones</td></tr></tbody></table></div><div class="grid-2"><div class="code-block"><div class="code-header"><span>operadores.py</span><a class="code-download" href="../ejemplos/clase-03/operadores.py" download aria-label="Descargar operadores.py con comentarios">Descargar .py</a></div>
+<pre><code class="language-python">x, y, z = 32, 25, 14
+print(17 / 5, 17 // 5, 17 % 5)
+print(x + y ** 2 - z / y)
+print(x + y / z &gt;= x ** y)
+print(not y &gt; x or z &lt;= y)</code></pre></div><div class="code-block"><div class="code-header"><span>salida · Python 3.15.2</span></div>
+<pre><code class="language-plaintext">3.4 3 2
+656.44
+False
+True</code></pre></div></div><div class="warn-box"><code>=</code> asigna un valor; <code>==</code> compara dos valores.</div>
+        </section>
+
+        <section id="entrada" class="section slide">
+            <h2>4. Entrada y salida de datos</h2>
+<p><code>input()</code> siempre devuelve texto. Para hacer cálculos, conviértelo con <code>int()</code> o <code>float()</code>.</p><div class="grid-2"><div class="code-block"><div class="code-header"><span>entrada.py</span><a class="code-download" href="../ejemplos/clase-03/entrada.py" download aria-label="Descargar entrada.py con comentarios">Descargar .py</a></div>
+<pre><code class="language-python">dato = input("Ingrese un número: ")
+print(type(dato))
+
+numero = int(dato)
+print(type(numero))
+print(f"El doble de {numero} es {numero * 2}")</code></pre></div><div class="code-block"><div class="code-header"><span>salida · Python 3.15.2</span></div>
+<pre><code class="language-plaintext">Ingrese un número: 21
+&lt;class 'str'&gt;
+&lt;class 'int'&gt;
+El doble de 21 es 42</code></pre></div></div>
+        </section>
+
+        <section id="condicionales" class="section slide">
+            <h2>5. Tomar decisiones: if, elif y else</h2>
+<div class="grid-2"><div class="code-block"><div class="code-header"><span>mayor.py</span><a class="code-download" href="../ejemplos/clase-03/mayor.py" download aria-label="Descargar mayor.py con comentarios">Descargar .py</a></div>
+<pre><code class="language-python">a, b, c = 12, 30, 25
+
+if a &gt;= b and a &gt;= c:
+    mayor = a
+elif b &gt;= a and b &gt;= c:
+    mayor = b
+else:
+    mayor = c
+
+print(f"El mayor es {mayor}")</code></pre></div><div class="code-block"><div class="code-header"><span>salida · Python 3.15.2</span></div>
+<pre><code class="language-plaintext">El mayor es 30</code></pre></div></div><div class="tip-box">Al usar <code>&gt;=</code>, el programa también funciona si hay números iguales. Con <code>&gt;</code> en todas las condiciones, un empate puede quedar sin respuesta.</div><div class="info-box">En Python, la <strong>sangría</strong> indica qué instrucciones pertenecen a cada bloque. Usa cuatro espacios.</div>
+        </section>
+
+        <section id="for" class="section slide">
+            <h2>6. Repetir con for</h2>
+<p>Úsalo para recorrer una secuencia o repetir un número conocido de veces. <code>range(1, n + 1)</code> llega hasta <code>n</code>, porque no incluye el valor final.</p><div class="grid-2"><div><div class="code-block"><div class="code-header"><span>impares.py</span><a class="code-download" href="../ejemplos/clase-03/impares.py" download aria-label="Descargar impares.py con comentarios">Descargar .py</a></div>
+<pre><code class="language-python">n = 9
+for i in range(1, n + 1):
+    if i % 2 != 0:
+        print(i, end=" ")</code></pre></div><div class="code-block"><div class="code-header"><span>salida · Python 3.15.2</span></div>
+<pre><code class="language-plaintext">1 3 5 7 9</code></pre></div></div><div><div class="code-block"><div class="code-header"><span>triangulo.py</span><a class="code-download" href="../ejemplos/clase-03/triangulo.py" download aria-label="Descargar triangulo.py con comentarios">Descargar .py</a></div>
+<pre><code class="language-python">altura = 4
+for i in range(altura):
+    for j in range(i + 1):
+        print("*", end="")
+    print()</code></pre></div><div class="code-block"><div class="code-header"><span>salida · Python 3.15.2</span></div>
+<pre><code class="language-plaintext">*
+**
+***
+****</code></pre></div></div></div>
+        </section>
+
+        <section id="while" class="section slide">
+            <h2>7. Repetir con while</h2>
+<p>Repite mientras se cumpla una condición. Algo dentro del ciclo debe hacer que esa condición deje de cumplirse.</p><div class="grid-2"><div class="code-block"><div class="code-header"><span>multiplos.py</span><a class="code-download" href="../ejemplos/clase-03/multiplos.py" download aria-label="Descargar multiplos.py con comentarios">Descargar .py</a></div>
+<pre><code class="language-python">i = 50
+while i &gt;= 0:
+    if i % 5 == 0:
+        print(i, end=" ")
+    i = i - 1</code></pre></div><div class="code-block"><div class="code-header"><span>salida · Python 3.15.2</span></div>
+<pre><code class="language-plaintext">50 45 40 35 30 25 20 15 10 5 0</code></pre></div></div><div class="warn-box">Sin <code>i = i - 1</code>, el ciclo no terminaría. En PyCharm puedes detener el programa con el botón rojo <strong>Stop</strong>.</div>
+        </section>
+
+        <section id="actividad" class="section slide">
+            <h2>8. Actividad</h2>
+<div class="grid-2"><div class="code-block"><div class="code-header"><span>tabla.py</span><a class="code-download" href="../ejemplos/clase-03/tabla.py" download aria-label="Descargar tabla.py con comentarios">Descargar .py</a></div>
+<pre><code class="language-python">tam = 4
+for i in range(1, tam + 1):
+    for j in range(1, tam + 1):
+        print(i * j, end="\t")
+    print()</code></pre></div><div class="code-block"><div class="code-header"><span>salida · Python 3.15.2</span></div>
+<pre><code class="language-plaintext">1	2	3	4	
+2	4	6	8	
+3	6	9	12	
+4	8	12	16</code></pre></div></div><div class="objectives"><div class="objective"><span class="num">1</span><span>Pide el tamaño de la tabla con <code>input()</code></span></div><div class="objective"><span class="num">2</span><span>Rechaza los tamaños menores que 1</span></div><div class="objective"><span class="num">3</span><span>Muestra solo los productos pares</span></div><div class="objective"><span class="num">4</span><span>Recorre el programa con el depurador</span></div></div>
+        </section>
+
+        <nav class="class-footer-nav" data-course-footer aria-label="Navegación entre clases"></nav>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+    <script src="../assets/course.js"></script>
+    <script src="../assets/presentation.js"></script>
+</body>
+</html>
