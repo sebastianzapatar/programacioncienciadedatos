@@ -29,8 +29,11 @@
         bar.className = 'mobile-bar';
         const C = window.COURSE;
         const brandName = C ? C.BRAND : 'PPCD';
+        // El icono está junto al logo de la barra lateral; así la ruta sirve en index y en clases/
+        const logoSrc = sidebar.querySelector('.brand-img')?.getAttribute('src');
+        const brandIcon = logoSrc ? `<img class="brand-icon" src="${logoSrc.replace('logo-ppcd.svg', 'logo-ppcd-icono.svg')}" width="30" height="30" alt="">` : '';
         bar.innerHTML = `
-            <a class="mobile-brand" href="${sidebar.querySelector('.logo a')?.getAttribute('href') || '#'}">${C ? C.logoSvg(30) : ''}<span class="brand-name" style="font-size:1rem">${brandName}</span></a>
+            <a class="mobile-brand" href="${sidebar.querySelector('.logo a')?.getAttribute('href') || '#'}">${brandIcon}<span class="brand-name" style="font-size:1rem">${brandName}</span></a>
             <button type="button" class="mobile-menu-btn" aria-controls="${sidebar.id}" aria-expanded="false" aria-label="Abrir menú de navegación">${icon('menu')}<span>Menú</span></button>`;
         // El enlace "Saltar al contenido" debe seguir siendo el primero al usar Tab
         const skipLink = document.querySelector('.skip-link');

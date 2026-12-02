@@ -1288,16 +1288,7 @@ code, pre, kbd, .week-num {
 }
 
 /* ============ Marca del curso ============ */
-.brand-logo {
-    display: grid;
-    place-items: center;
-    width: 72px;
-    height: 72px;
-    border-radius: 16px;
-    background: radial-gradient(circle at 50% 40%, rgba(var(--primary-rgb), 0.22), rgba(var(--accent-rgb), 0.12) 70%);
-    border: 1px solid rgba(var(--primary-rgb), 0.3);
-}
-.brand-svg { image-rendering: pixelated; display: block; }
+.brand-img { display: block; width: 180px; height: auto; margin: 0 auto 0.6rem; }
 .brand-name {
     font-size: 1.3rem;
     font-weight: 800;
@@ -1308,7 +1299,7 @@ code, pre, kbd, .week-num {
     -webkit-text-fill-color: transparent;
 }
 .mobile-brand { display: inline-flex; align-items: center; gap: 0.55rem; }
-.mobile-brand .brand-svg { width: 30px; height: 30px; }
+.mobile-brand .brand-icon { display: block; width: 30px; height: 30px; }
 
 /* Explorador de patrones */
 
@@ -1335,7 +1326,6 @@ body.slides-mode .slide#por-que-python .figura { padding: 0.6rem 0.75rem; }
 .code-download:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .boton-grande { display: inline-block; margin: 0.4rem 0 0.8rem; padding: 0.8rem 1.4rem; border-radius: 10px; background: var(--primary); color: var(--text-on-primary) !important; font-weight: 700; text-decoration: none; }
 .boton-grande:hover { background: var(--primary-hover); }
-.logo .brand { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 0.35rem; font-size: 1.45rem; }
 .code-block.ajustar pre, .code-block.ajustar code { white-space: pre-wrap !important; overflow-wrap: anywhere; }
 body.slides-mode .content { padding: 1rem 1.5rem 5rem; }
 body.slides-mode .slide { max-width: 1400px; max-height: calc(100vh - 6rem); padding: 1.25rem 2rem; }
