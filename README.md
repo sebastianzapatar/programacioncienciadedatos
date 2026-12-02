@@ -44,6 +44,7 @@ Pulsa `P` en cualquier página o usa el botón **Modo Presentación**.
 | `P` | Entrar o salir |
 | `→`, `Espacio` o `Av Pág` | Avanzar |
 | `←` o `Re Pág` | Retroceder |
+| `↓` / `↑` | Desplazar una diapositiva que no cabe en la pantalla |
 | `Inicio` / `Fin` | Ir a la primera / última diapositiva |
 | `Esc` | Salir |
 

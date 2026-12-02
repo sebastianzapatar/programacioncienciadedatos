@@ -8,10 +8,14 @@
     document.addEventListener('DOMContentLoaded', () => {
         initSyntaxHighlighting();
         initCopyButtons();
+        initChartBars();
         initScrollSpy();
         initMobileMenu();
         initPresentationMode();
     });
+
+    // initMobileMenu la reemplaza; el modo presentación la usa al empezar
+    let closeMobileMenu = () => {};
 
     const icon = (name) => (window.COURSE ? window.COURSE.svg(name) : '');
 
@@ -28,11 +32,17 @@
         bar.innerHTML = `
             <a class="mobile-brand" href="${sidebar.querySelector('.logo a')?.getAttribute('href') || '#'}">${C ? C.logoSvg(30) : ''}<span class="brand-name" style="font-size:1rem">${brandName}</span></a>
             <button type="button" class="mobile-menu-btn" aria-controls="${sidebar.id}" aria-expanded="false" aria-label="Abrir menú de navegación">${icon('menu')}<span>Menú</span></button>`;
-        document.body.insertBefore(bar, document.body.firstChild);
+        // El enlace "Saltar al contenido" debe seguir siendo el primero al usar Tab
+        const skipLink = document.querySelector('.skip-link');
+        if (skipLink) skipLink.after(bar);
+        else document.body.prepend(bar);
 
         const btn = bar.querySelector('.mobile-menu-btn');
+        // Con el menú abierto, lo que queda detrás no recibe foco ni clics
+        const behindMenu = [skipLink, document.querySelector('main')].filter(Boolean);
         const setOpen = (open) => {
             document.body.classList.toggle('menu-open', open);
+            behindMenu.forEach((el) => { el.inert = open; });
             btn.setAttribute('aria-expanded', String(open));
             btn.setAttribute('aria-label', open ? 'Cerrar menú de navegación' : 'Abrir menú de navegación');
             btn.innerHTML = `${icon(open ? 'x' : 'menu')}<span>${open ? 'Cerrar' : 'Menú'}</span>`;
@@ -40,8 +50,17 @@
         btn.addEventListener('click', () => setOpen(!document.body.classList.contains('menu-open')));
         sidebar.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
         document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && document.body.classList.contains('menu-open')) setOpen(false);
+            if (e.key === 'Escape' && document.body.classList.contains('menu-open')) {
+                setOpen(false);
+                btn.focus();
+            }
         });
+
+        closeMobileMenu = () => {
+            if (document.body.classList.contains('menu-open')) setOpen(false);
+        };
+        // Si la ventana crece, el menú deja de existir y el contenido debe volver a funcionar
+        window.matchMedia('(max-width: 960px)').addEventListener('change', closeMobileMenu);
     }
 
     function initSyntaxHighlighting() {
@@ -87,6 +106,49 @@
                 }
             });
             header.appendChild(btn);
+        });
+    }
+
+    /* Versión angosta de las gráficas de barras. Los datos salen de los <title>
+       del SVG ("1. Python: 20,86 %"), así que solo hay que actualizar el SVG. */
+    function initChartBars() {
+        document.querySelectorAll('.figura > svg').forEach((chart) => {
+            const rows = Array.from(chart.querySelectorAll(':scope > g')).map((g) => {
+                const title = g.querySelector('title')?.textContent || '';
+                const cut = title.lastIndexOf(': ');
+                const value = title.slice(cut + 2);
+                return {
+                    label: title.slice(0, cut),
+                    value,
+                    amount: cut > 0 ? parseFloat(value.replace(',', '.')) : NaN,
+                    featured: g.querySelector('text')?.getAttribute('font-weight') === '700',
+                };
+            });
+            const max = Math.max(...rows.map((row) => row.amount));
+            if (!rows.length || !(max > 0)) return; // Los diagramas no tienen estos datos
+
+            const make = (tag, className, text = '') => {
+                const el = document.createElement(tag);
+                el.className = className;
+                el.textContent = text;
+                return el;
+            };
+            const box = make('div', 'barras');
+            chart.querySelectorAll(':scope > text').forEach((text, i) => {
+                box.append(make('p', i ? 'barras-nota' : 'barras-titulo', text.textContent));
+            });
+            const list = make('ul', '');
+            list.setAttribute('role', 'list');
+            rows.forEach((row) => {
+                const item = make('li', row.featured ? 'destacada' : '');
+                const value = make('span', 'barras-valor', row.value);
+                value.style.setProperty('--parte', row.amount / max);
+                item.append(make('span', 'barras-etiqueta', row.label), ' ', value);
+                list.append(item);
+            });
+            box.append(list);
+            chart.classList.add('con-barras');
+            chart.after(box);
         });
     }
 
@@ -178,7 +240,21 @@
             }
         }
 
+        // Quita ?mode=slides para que al recargar no se abra otra vez la presentación
+        function setGuideUrl(hash) {
+            const url = new URL(window.location.href);
+            url.searchParams.delete('mode');
+            url.hash = hash;
+            try {
+                history.replaceState(null, '', url.href);
+            } catch {
+                // Al abrir el archivo sin servidor (file://), el navegador puede impedir este cambio
+                history.replaceState(null, '', hash || '#');
+            }
+        }
+
         function enterSlides(startIndex = 0) {
+            closeMobileMenu();
             document.body.classList.add('slides-mode');
             toggleBtn.setAttribute('aria-pressed', 'true');
             renderSlide(startIndex);
@@ -194,10 +270,10 @@
             }
             const target = slides[currentIndex];
             if (target && target.id) {
-                history.replaceState(null, '', `#${target.id}`);
+                setGuideUrl(`#${target.id}`);
                 target.scrollIntoView({ behavior: 'auto', block: 'start' });
             } else {
-                history.replaceState(null, '', window.location.pathname);
+                setGuideUrl('');
             }
         }
 
@@ -238,12 +314,23 @@
 
             if (!inSlides) return;
 
+            // Si un botón tiene el foco, Espacio activa ese botón
+            if (e.key === ' ' && e.target.closest?.('button')) return;
+
             if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
                 e.preventDefault();
                 renderSlide(currentIndex + 1);
             } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
                 e.preventDefault();
                 renderSlide(currentIndex - 1);
+            } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+                // Si la diapositiva no cabe en la pantalla, la desplaza sin cambiar a otra
+                e.preventDefault();
+                const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                slides[currentIndex].scrollBy({
+                    top: e.key === 'ArrowDown' ? 160 : -160,
+                    behavior: reduce ? 'auto' : 'smooth',
+                });
             } else if (e.key === 'Home') {
                 e.preventDefault();
                 renderSlide(0);
@@ -253,6 +340,13 @@
             } else if (e.key === 'Escape') {
                 e.preventDefault();
                 exitSlides();
+            }
+        });
+
+        // Tras un clic con el mouse (detail > 0), el botón suelta el foco para que Espacio siga avanzando
+        document.addEventListener('click', (e) => {
+            if (e.detail > 0 && document.body.classList.contains('slides-mode')) {
+                e.target.closest?.('button')?.blur();
             }
         });
 

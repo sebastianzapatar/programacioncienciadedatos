@@ -4,8 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Clase 8: Visualización | Programación para la Ciencia de Datos</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/atom-one-dark.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/atom-one-dark.min.css" integrity="sha512-Jk4AqjWsdSzSWCSuQTfYRIF84Rq/eV0G2+tu07byYwHcbTGfdmLrHjUSwvzp5HvbiqK4ibmNwdcG49Y5RGYPTg==" crossorigin="anonymous" referrerpolicy="no-referrer">
     <link rel="stylesheet" href="../assets/styles.css">
 </head>
 <body data-week="8">
@@ -23,7 +25,7 @@
             <span data-icon="presentation"></span>Modo Presentación <kbd>P</kbd>
         </button>
 
-        <nav>
+        <nav aria-label="Contenido de la página y clases">
             <div class="nav-group-title">Contenido de la Clase</div>
             <ul>
                 <li><a href="#portada" class="active">Portada</a></li>
@@ -76,7 +78,7 @@ ax.hist(data["Age"], bins=range(5, 91, 5),
 ax.set_title("Edad de los pasajeros")
 ax.set_xlabel("Edad (años)")
 ax.set_ylabel("Pasajeros")
-plt.show()</code></pre></div></div><div><figure class="figura"><img src="../assets/img/edad.png" alt="Histograma de la edad de los pasajeros; la mediana es 40 años"><figcaption>La mediana es de 40 años. El estilo se adaptó al fondo oscuro.</figcaption></figure></div></div><p><code>bins</code> define los intervalos. Prueba otros valores: pueden cambiar la forma que ves.</p>
+plt.show()</code></pre></div></div><div><figure class="figura"><img src="../assets/img/edad.png" width="1260" height="792" alt="Histograma de la edad de los pasajeros; la mediana es 40 años"><figcaption>La mediana es de 40 años. El estilo se adaptó al fondo oscuro.</figcaption></figure></div></div><p><code>bins</code> define los intervalos. Prueba otros valores: pueden cambiar la forma que ves.</p>
         </section>
 
         <section id="seaborn" class="section slide">
@@ -91,7 +93,7 @@ sns.countplot(
 ax.set_title("Satisfacción según la clase")
 ax.set_xlabel("Clase")
 ax.set_ylabel("Pasajeros")
-plt.show()</code></pre></div></div><div><figure class="figura"><img src="../assets/img/satisfaccion.png" alt="Barras con la cantidad de pasajeros satisfechos y neutrales o insatisfechos en cada clase"><figcaption>El estilo se adaptó al fondo oscuro y las etiquetas se tradujeron.</figcaption></figure></div></div>
+plt.show()</code></pre></div></div><div><figure class="figura"><img src="../assets/img/satisfaccion.png" width="1260" height="792" alt="Barras con la cantidad de pasajeros satisfechos y neutrales o insatisfechos en cada clase"><figcaption>El estilo se adaptó al fondo oscuro y las etiquetas se tradujeron.</figcaption></figure></div></div>
         </section>
 
         <section id="porcentajes" class="section slide">
@@ -123,7 +125,7 @@ fig.write_html("resultados_interactivos.html")</code></pre></div></div><div><div
         <nav class="class-footer-nav" data-course-footer aria-label="Navegación entre clases"></nav>
     </main>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js" integrity="sha512-rdhY3cbXURo13l/WU9VlaRyaIYeJ/KBakckXIvJNAQde8DgpOmE+eZf7ha4vdqVjTtwQt69bD2wH2LXob/LB7Q==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <script src="../assets/course.js"></script>
     <script src="../assets/presentation.js"></script>
 </body>
